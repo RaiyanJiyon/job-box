@@ -22,7 +22,7 @@ const TopRecruiters = () => {
         <section>
             <SectionTitle title="Top Recruiters" description="Discover your next career move, freelance gig, or internship" />
 
-            <Stagger className='grid items-stretch grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-6 w-11/12 max-w-screen-2xl mx-auto mt-14'>
+            <Stagger key={recruiters.length} className='grid items-stretch grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-6 w-11/12 max-w-screen-2xl mx-auto mt-14'>
                 {
                     recruiters.map((recruiter, idx) => (
                         <StaggerItem key={idx} className="flex h-full flex-col p-6 bg-white border border-gray-200 rounded-xl shadow-sm hover:bg-gray-100 transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-1 hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none">

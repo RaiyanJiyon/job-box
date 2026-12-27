@@ -28,7 +28,7 @@ const FAQ = () => {
                 <SectionTitle title="Frequently Asked Questions" description="Find answers to the most commonly asked questions about our products, services, and policies. If you need further assistance, please contact our support team." />
             </Reveal>
 
-            <Stagger className="grid items-stretch grid-cols-1 sm:grid-cols-2 gap-6 mt-14">
+            <Stagger key={reviews.length} className="grid items-stretch grid-cols-1 sm:grid-cols-2 gap-6 mt-14">
                 {reviews.map((review, idx) => (
                     <StaggerItem key={idx} className="flex h-full flex-col p-6 bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-100 transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-1 hover:shadow-md">
                         <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900">{review.question}</h5>

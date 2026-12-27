@@ -22,7 +22,7 @@ const JobsByLocation = () => {
     return (
         <section className='w-11/12 max-w-screen-2xl mx-auto'>
             <SectionTitle title="Jobs by Location" description="Find your favorite jobs and get the benefits of yourself" />
-            <Stagger className="grid items-stretch grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6 mt-14">
+            <Stagger key={locations.length} className="grid items-stretch grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6 mt-14">
                 {
                     locations.map((location, idx) => (
                         <StaggerItem key={idx} className="flex h-full flex-col bg-white border border-gray-200 rounded-lg shadow-sm px-3 pt-3">

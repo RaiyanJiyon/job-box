@@ -22,7 +22,7 @@ const NewsAndBlog = () => {
     return (
         <section>
             <SectionTitle title="News and Blog" description="Get the latest news, updates and tips" />
-            <Stagger className='grid items-stretch grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-11/12 max-w-screen-2xl mx-auto mt-14'>
+            <Stagger key={news.length} className='grid items-stretch grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-11/12 max-w-screen-2xl mx-auto mt-14'>
                 {
                     news.map((news, idx) => (
                         <StaggerItem key={idx} className="flex h-full flex-col bg-white border border-gray-200 rounded-lg shadow-sm px-3 pt-3">
