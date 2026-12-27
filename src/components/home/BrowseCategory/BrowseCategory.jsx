@@ -77,9 +77,9 @@ const BrowseCategory = () => {
                 {jobCategories.map(({ name: category, image }, idx) => {
                     const categoryJobs = jobs.filter(job => job.category === category);
                     return (
-                        <SwiperSlide key={idx}>
-                            <div className=''>
-                                    <Link to={`/jobs?category=${encodeURIComponent(category)}`} className="block p-6 bg-white border border-gray-200 rounded-xl shadow-sm hover:bg-gray-100 transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-1 hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none">
+                <SwiperSlide key={idx} className="h-auto">
+                            <div className='h-full'>
+                                    <Link to={`/jobs?category=${encodeURIComponent(category)}`} className="flex h-full flex-col p-6 bg-white border border-gray-200 rounded-xl shadow-sm hover:bg-gray-100 transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-1 hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none">
                                     <div className='flex xl:flex-col gap-2 xl:gap-0'>
                                         <div className='mb-2'>
                                             <img src={image} alt="" />

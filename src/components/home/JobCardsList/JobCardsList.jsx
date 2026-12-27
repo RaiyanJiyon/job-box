@@ -60,14 +60,14 @@ const JobCardsList = () => {
             <AnimatePresence mode="wait">
                 <motion.div
                     key={activeCategory}
-                    className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-11/12 max-w-screen-2xl mx-auto mt-14'
+                    className='grid items-stretch grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-11/12 max-w-screen-2xl mx-auto mt-14'
                     initial={reduceMotion ? false : { opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={reduceMotion ? undefined : { opacity: 0, y: -5 }}
                     transition={{ duration: reduceMotion ? 0 : 0.22, ease: 'easeOut' }}
                 >
                     {filteredJobs.length > 0 ? (
-                        filteredJobs.map((job) => <div key={job._id}><JobCard job={job} /></div>)
+                        filteredJobs.map((job) => <div key={job._id} className="h-full"><JobCard job={job} /></div>)
                     ) : (
                         <p className="text-center col-span-full">No jobs available in this category.</p>
                     )}

@@ -29,11 +29,11 @@ const OurTeam = () => {
                 </p>
             </div>
 
-            <Stagger className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-11/12 max-w-screen-2xl mx-auto my-16'>
+            <Stagger className='grid items-stretch grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-11/12 max-w-screen-2xl mx-auto my-16'>
                 {
                     teams.map(team => (
-                        <StaggerItem key={team.name} className="w-full bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-100 transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-1 hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none">
-                            <div className="flex flex-col items-center py-10">
+                        <StaggerItem key={team.name} className="h-full w-full bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-100 transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-1 hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none">
+                            <div className="flex h-full flex-col items-center py-10">
                                 <img className="w-24 h-24 mb-3 rounded-full shadow-lg" src={`${team.images}`} alt={`${team.name} image`} />
                                 <h5 className="mb-1 text-xl font-medium text-gray-900">{team.name}</h5>
                                 <span className="text-xs text-gray-500">{team.title}</span>

@@ -22,10 +22,10 @@ const JobsByLocation = () => {
     return (
         <section className='w-11/12 max-w-screen-2xl mx-auto'>
             <SectionTitle title="Jobs by Location" description="Find your favorite jobs and get the benefits of yourself" />
-            <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6 mt-14">
+            <Stagger className="grid items-stretch grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6 mt-14">
                 {
                     locations.map((location, idx) => (
-                        <StaggerItem key={idx} className="bg-white border border-gray-200 rounded-lg shadow-sm px-3 pt-3">
+                        <StaggerItem key={idx} className="flex h-full flex-col bg-white border border-gray-200 rounded-lg shadow-sm px-3 pt-3">
                             <div className='relative transition-transform duration-500 ease-in-out transform hover:scale-110 motion-reduce:transform-none motion-reduce:transition-none
                             '>
                                 <img className="rounded-lg w-full h-64" src={location.locationImage} alt={`${location.locationName} image`} />
@@ -33,7 +33,7 @@ const JobsByLocation = () => {
                             </div>
                             <div>
                                 <h5 className="mt-4 mb-2 text-2xl font-bold text-gray-900">{location.locationName}</h5>
-                                <div className="pb-8">
+                                <div className="mt-auto pb-8">
                                     <div className="flex justify-between items-center">
                                         <p className="text-sm font-medium text-gray-500 truncate">{location.totalVacancy} Vacancy</p>
                                         <p className="text-sm font-medium text-gray-500 truncate">{location.totalCompanies} Companies</p>

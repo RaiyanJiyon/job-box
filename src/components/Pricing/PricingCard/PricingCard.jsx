@@ -3,7 +3,7 @@ import { MotionCard, Stagger, StaggerItem } from '../../motion/MotionPrimitives'
 
 const PlanCard = ({ title, price, features, description }) => {
     return (
-        <MotionCard className="w-full p-4 bg-white border border-gray-200 rounded-lg shadow-sm sm:p-8 hover:bg-gray-100 transition-[box-shadow,border-color,background-color] duration-200 hover:shadow-md">
+        <MotionCard className="flex h-full w-full flex-col p-4 bg-white border border-gray-200 rounded-lg shadow-sm sm:p-8 hover:bg-gray-100 transition-[box-shadow,border-color,background-color] duration-200 hover:shadow-md">
             <h5 className="mb-4 text-3xl font-bold">{title}</h5>
             <div className="flex items-baseline text-gray-900">
                 <span className="text-7xl text-blue-700 font-extrabold">$</span>
@@ -27,7 +27,7 @@ const PlanCard = ({ title, price, features, description }) => {
                     </li>
                 ))}
             </ul>
-            <button type="button" className="text-blue-500 hover:text-white bg-white hover:bg-[#05264e] border border-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-200 font-bold rounded-lg px-5 py-2.5 inline-flex justify-center w-full text-center transition-colors duration-200">Choose plan</button>
+            <button type="button" className="mt-auto text-blue-500 hover:text-white bg-white hover:bg-[#05264e] border border-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-200 font-bold rounded-lg px-5 py-2.5 inline-flex justify-center w-full text-center transition-colors duration-200">Choose plan</button>
         </MotionCard>
     );
 };
@@ -73,9 +73,9 @@ const PricingCard = () => {
     ];
 
     return (
-        <Stagger className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-11/12 max-w-screen-2xl mx-auto">
+        <Stagger className="grid items-stretch grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-11/12 max-w-screen-2xl mx-auto">
             {plans.map((plan, index) => (
-                <StaggerItem key={index}>
+                <StaggerItem key={index} className="h-full">
                     <PlanCard
                         title={plan.title}
                         price={plan.price}

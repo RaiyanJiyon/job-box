@@ -61,7 +61,7 @@ const FindJobs = () => {
             <Reveal className='mt-4'>
                 <JobSearchSection totalJobs={totalJobs} onSearch={handleSearch} />
             </Reveal>
-            {loading ? <Loader /> : <Stagger className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 my-16' stagger={0.06} initial={hasShownResults.current ? false : "hidden"}>
+            {loading ? <Loader /> : <Stagger className='grid items-stretch grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 my-16' stagger={0.06} initial={hasShownResults.current ? false : "hidden"}>
                 {jobs.map((job) => (
                     <StaggerItem key={job._id}><Card job={job} /></StaggerItem>
                 ))}

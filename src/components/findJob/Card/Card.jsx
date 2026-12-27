@@ -6,7 +6,7 @@ const Card = ({ job }) => {
     const navigate = useNavigate();
 
     return (
-        <div className="flex flex-col bg-white border border-gray-200 rounded-lg shadow-lg px-6 py-6 pb-4 hover:shadow-xl transition-shadow duration-300 hover:bg-gray-100">
+        <div className="flex h-full flex-col bg-white border border-gray-200 rounded-lg shadow-lg px-6 py-6 pb-4 hover:shadow-xl transition-shadow duration-300 hover:bg-gray-100">
             {/* Company Info */}
             <div className="flex items-center gap-4">
                 <img className="w-12 h-12 rounded-full border" src={job.logo} alt={`${job.company} logo`} />

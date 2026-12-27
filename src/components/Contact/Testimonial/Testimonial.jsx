@@ -63,9 +63,9 @@ const Testimonial = () => {
             >
                 {
                     testimonials.map((testimonial, index) => (
-                        <SwiperSlide key={index}>
-                            <div className='flex flex-col gap-6'>
-                                <div className="mx-auto bg-white border border-gray-200 rounded-lg shadow-md p-6">
+                        <SwiperSlide key={index} className="h-auto">
+                            <div className='flex h-full flex-col gap-6'>
+                                <div className="mx-auto flex-1 bg-white border border-gray-200 rounded-lg shadow-md p-6">
                                     <div className="relative">
                                         <p className="text-gray-700 text-base">
                                             {testimonial.review}

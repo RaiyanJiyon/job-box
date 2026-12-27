@@ -3,7 +3,7 @@ import { MotionCard } from '../../motion/MotionPrimitives';
 
 const CandidateCard = ({ candidate }) => {
     return (
-        <MotionCard className="bg-[#f8faff] rounded-xl border border-gray-200 p-6 hover:bg-gray-100 transition-[box-shadow,background-color] duration-200 hover:shadow-md">
+        <MotionCard className="flex h-full flex-col bg-[#f8faff] rounded-xl border border-gray-200 p-6 hover:bg-gray-100 transition-[box-shadow,background-color] duration-200 hover:shadow-md">
             {/* Top Section: Profile Picture and Name */}
             <div className="flex items-center mb-4">
                 {/* Profile Picture */}
@@ -55,7 +55,7 @@ const CandidateCard = ({ candidate }) => {
                 ))}
             </div>
             {/* Divider */}
-            <div className='border border-b-blue-100 my-8'></div>
+            <div className='mt-auto mb-8 border border-b-blue-100'></div>
 
             {/* Footer */}
             <div className="flex justify-between items-center mt-6 text-gray-500">

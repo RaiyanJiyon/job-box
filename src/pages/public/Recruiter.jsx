@@ -32,10 +32,10 @@ const Recruiter = () => {
 
             <PageCover backgroundImage="https://i.ibb.co/MDNsJCHy/cover.jpg" title="Browse Companies" description="Discover companies that are actively hiring and find your perfect job match." pageName="Recruiters" nextPageName="Candidates" />
             
-            <Stagger className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-11/12 max-w-screen-2xl mx-auto mt-16">
+            <Stagger className="grid items-stretch grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-11/12 max-w-screen-2xl mx-auto mt-16">
                 {
                     recruiters.map((recruiter, idx) => (
-                        <StaggerItem key={idx}><RecruiterCard recruiter={recruiter} /></StaggerItem>
+                        <StaggerItem key={idx} className="h-full"><RecruiterCard recruiter={recruiter} /></StaggerItem>
                     ))
                 }
             </Stagger>
