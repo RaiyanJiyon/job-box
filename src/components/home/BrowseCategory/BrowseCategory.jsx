@@ -2,12 +2,11 @@ import { useEffect, useState } from 'react';
 import SectionTitle from '../../common/SectionTitle';
 import { Link } from 'react-router-dom';
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination } from "swiper/modules";
+import { Autoplay } from "swiper/modules";
 import { jobCategories } from '../../../data/jobCategories';
 
 // Import Swiper styles
 import "swiper/css";
-import "swiper/css/pagination";
 import "swiper/css/autoplay";
 import { getJobs } from '../../../services/mockData';
 import { Reveal } from '../../motion/MotionPrimitives';
@@ -37,12 +36,11 @@ const BrowseCategory = () => {
             <Reveal delay={0.06}>
             <Swiper
                 spaceBetween={20}
-                pagination={{ clickable: true }}
                 autoplay={reduceMotion ? false : {
                     delay: 3000, // Time delay for autoplay in milliseconds
                     disableOnInteraction: true,
                 }}
-                modules={[Autoplay, Pagination]}
+                modules={[Autoplay]}
                 className="mySwiper pb-8"
                 breakpoints={{
                     0: {
