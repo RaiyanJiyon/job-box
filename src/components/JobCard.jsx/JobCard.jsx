@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 
 const JobCard = ({ job }) => {
     return (
-        <Link to={`/job-details/${job._id}`} className="p-6 bg-white border border-gray-200 rounded-xl shadow-md hover:bg-gray-100 transition-all w-full">
+        <Link to={`/job-details/${job._id}`} className="block h-full p-6 bg-white border border-gray-200 rounded-xl shadow-md hover:bg-gray-100 hover:-translate-y-1 hover:shadow-lg transition-[transform,box-shadow,background-color] duration-200 w-full motion-reduce:transform-none motion-reduce:transition-none">
             {/* Job Title */}
             <h3 className="text-lg font-bold text-gray-900">
                 {job.position}

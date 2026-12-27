@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { searchJobs } from '../../services/mockData';
 import Card from '../../components/findJob/Card/Card';
 import JobSearchSection from '../../components/findJob/JobSearchSection/JobSearchSection';
@@ -6,6 +6,7 @@ import useScrollToTop from '../../hooks/useScrollToTop';
 import { Helmet } from 'react-helmet-async';
 import Loader from '../../components/common/Loader/Loader';
 import { useSearchParams } from 'react-router-dom';
+import { Reveal, Stagger, StaggerItem } from '../../components/motion/MotionPrimitives';
 
 const FindJobs = () => {
     useScrollToTop();
@@ -15,6 +16,7 @@ const FindJobs = () => {
     const [totalPages, setTotalPages] = useState(1);
     const [searchQuery, setSearchQuery] = useState(''); // State for the search query
     const [loading, setLoading] = useState(true);
+    const hasShownResults = useRef(false);
     const [searchParams] = useSearchParams();
     const category = searchParams.get('category') || '';
 
@@ -35,6 +37,10 @@ const FindJobs = () => {
         fetchJobs();
     }, [category, currentPage, searchQuery]);
 
+    useEffect(() => {
+        if (!loading && jobs.length > 0) hasShownResults.current = true;
+    }, [jobs, loading]);
+
     const handlePageChange = (newPage) => {
         if (newPage >= 1 && newPage <= totalPages) {
             window.scrollTo(0, 0);
@@ -52,14 +58,14 @@ const FindJobs = () => {
             <Helmet>
                 <title>Find Jobs | Job Box</title>
             </Helmet>
-            <div className='mt-4'>
+            <Reveal className='mt-4'>
                 <JobSearchSection totalJobs={totalJobs} onSearch={handleSearch} />
-            </div>
-            {loading ? <Loader /> : <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 my-16'>
+            </Reveal>
+            {loading ? <Loader /> : <Stagger className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 my-16' stagger={0.06} initial={hasShownResults.current ? false : "hidden"}>
                 {jobs.map((job) => (
-                    <Card key={job._id} job={job} />
+                    <StaggerItem key={job._id}><Card job={job} /></StaggerItem>
                 ))}
-            </div>}
+            </Stagger>}
             <nav className='flex justify-center mb-10' aria-label="Page navigation example">
                 <ul className="flex items-center -space-x-px h-10 text-base">
                     {/* Previous Button */}

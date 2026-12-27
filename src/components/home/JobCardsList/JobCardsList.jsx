@@ -3,8 +3,11 @@ import SectionTitle from '../../common/SectionTitle';
 import JobCard from '../../JobCard.jsx/JobCard';
 import { getJobs } from '../../../services/mockData';
 import { jobCategories } from '../../../data/jobCategories';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { Reveal } from '../../motion/MotionPrimitives';
 
 const JobCardsList = () => {
+    const reduceMotion = useReducedMotion();
     const [jobs, setJobs] = useState([]);
     const [activeCategory, setActiveCategory] = useState('Software');
 
@@ -28,7 +31,9 @@ const JobCardsList = () => {
     return (
         <div>
             {/* Section Title */}
-            <SectionTitle title="Jobs of the day" description="Search and connect with the right candidates faster." />
+            <Reveal>
+                <SectionTitle title="Jobs of the day" description="Search and connect with the right candidates faster." />
+            </Reveal>
 
             {/* Button Container */}
             <div className='flex flex-wrap justify-evenly gap-4 max-w-screen-2xl w-11/12 mx-auto mt-6'>
@@ -52,13 +57,22 @@ const JobCardsList = () => {
             </div>
 
             {/* Job Cards */}
-            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-11/12 max-w-screen-2xl mx-auto mt-14'>
-                {filteredJobs.length > 0 ? (
-                    filteredJobs.map((job) => <JobCard key={job._id} job={job} />)
-                ) : (
-                    <p className="text-center col-span-full">No jobs available in this category.</p>
-                )}
-            </div>
+            <AnimatePresence mode="wait">
+                <motion.div
+                    key={activeCategory}
+                    className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-11/12 max-w-screen-2xl mx-auto mt-14'
+                    initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={reduceMotion ? undefined : { opacity: 0, y: -5 }}
+                    transition={{ duration: reduceMotion ? 0 : 0.22, ease: 'easeOut' }}
+                >
+                    {filteredJobs.length > 0 ? (
+                        filteredJobs.map((job) => <div key={job._id}><JobCard job={job} /></div>)
+                    ) : (
+                        <p className="text-center col-span-full">No jobs available in this category.</p>
+                    )}
+                </motion.div>
+            </AnimatePresence>
         </div>
     );
 };

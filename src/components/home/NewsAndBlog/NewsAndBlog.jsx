@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import SectionTitle from '../../common/SectionTitle';
 import { Link } from 'react-router-dom';
+import { Stagger, StaggerItem } from '../../motion/MotionPrimitives';
 
 const NewsAndBlog = () => {
     const [news, setNews] = useState([]);
@@ -21,12 +22,12 @@ const NewsAndBlog = () => {
     return (
         <section>
             <SectionTitle title="News and Blog" description="Get the latest news, updates and tips" />
-            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-11/12 max-w-screen-2xl mx-auto mt-14'>
+            <Stagger className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-11/12 max-w-screen-2xl mx-auto mt-14'>
                 {
                     news.map((news, idx) => (
-                        <div key={idx} className="bg-white border border-gray-200 rounded-lg shadow-sm px-3 pt-3">
+                        <StaggerItem key={idx} className="bg-white border border-gray-200 rounded-lg shadow-sm px-3 pt-3">
                             <Link className=''>
-                                <img className="w-full rounded-lg transition-transform duration-500 ease-in-out transform hover:scale-110" src={`${news.image}`} alt={`${news.title} image`} />
+                                <img className="w-full rounded-lg transition-transform duration-500 ease-in-out transform hover:scale-110 motion-reduce:transform-none motion-reduce:transition-none" src={`${news.image}`} alt={`${news.title} image`} />
                             </Link>
                             <button type="button" className="my-5 px-3 py-1 text-xs font-medium text-center text-blue-400 hover:text-black bg-[#e0e6f7] rounded-md hover:bg-[#e0e6f1]">{news.category}</button>
                             <div className="">
@@ -58,11 +59,11 @@ const NewsAndBlog = () => {
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </StaggerItem>
                     ))
                 }
 
-            </div>
+            </Stagger>
         </section>
     );
 };

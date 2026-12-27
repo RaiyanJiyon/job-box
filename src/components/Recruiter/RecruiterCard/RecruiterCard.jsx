@@ -1,10 +1,10 @@
-import React from "react";
 import { Star } from "lucide-react";
 import { Link } from "react-router-dom";
+import { MotionCard } from '../../motion/MotionPrimitives';
 
 const RecruiterCard = ({ recruiter }) => {
     return (
-        <div className="bg-[#f8faff] rounded-xl border border-gray-200 p-6 text-center hover:bg-gray-100">
+        <MotionCard className="bg-[#f8faff] rounded-xl border border-gray-200 p-6 text-center hover:bg-gray-100 transition-[box-shadow,background-color] duration-200 hover:shadow-md">
             <div className="flex justify-center mb-4">
                 <div className="w-12 h-12 rounded-full flex items-center justify-center">
                     <img
@@ -34,7 +34,7 @@ const RecruiterCard = ({ recruiter }) => {
                     {recruiter.openJobs} Jobs Open
                 </button>
             </Link>
-        </div>
+        </MotionCard>
     );
 };
 

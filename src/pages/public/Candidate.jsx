@@ -5,6 +5,7 @@ import CandidateCard from "../../components/Candidate/CandidateCard/CandidateCar
 import useScrollToTop from "../../hooks/useScrollToTop";
 import { Helmet } from "react-helmet-async";
 import PageCover from "../../components/PageCover/PageCover";
+import { Stagger, StaggerItem } from "../../components/motion/MotionPrimitives";
 
 const Candidate = () => {
     useScrollToTop();
@@ -31,13 +32,13 @@ const Candidate = () => {
 
             <PageCover backgroundImage="https://i.ibb.co/MDNsJCHy/cover.jpg" title="Browse Candidates" description="Find the best candidates for your company. Explore their profiles, see their experience and skills." pageName="Candidates" nextPageName="Contacts" />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 w-11/12 max-w-screen-2xl mx-auto mt-16">
+            <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 w-11/12 max-w-screen-2xl mx-auto mt-16">
                 {
                     candidates.map((candidate, idx) => (
-                        <CandidateCard key={idx} candidate={candidate} />
+                        <StaggerItem key={idx}><CandidateCard candidate={candidate} /></StaggerItem>
                     ))
                 }
-            </div>
+            </Stagger>
             <div className="mt-16">
                 <NewsAndBlog />
             </div>

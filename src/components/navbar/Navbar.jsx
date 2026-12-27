@@ -4,6 +4,7 @@ import useAuth from '../../hooks/useAuth';
 import SuccessToaster from '../common/Toaster/SuccessToaster';
 import ErrorToaster from '../common/Toaster/ErrorToaster';
 import useCurrentUser from '../../hooks/useCurrentUser';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -12,6 +13,27 @@ const Navbar = () => {
   const { user, signOutUser } = useAuth();
   const navigate = useNavigate();
   const { currentUser } = useCurrentUser();
+  const reduceMotion = useReducedMotion();
+  const navItems = [
+    { to: '/', label: 'Home' },
+    { to: '/jobs', label: 'Find a Job' },
+    { to: '/recruiters', label: 'Recruiters' },
+    { to: '/candidates', label: 'Candidates' },
+    { to: '/contact', label: 'Contact' },
+    { to: '/pricing', label: 'Pricing Plan' },
+  ];
+  const renderNavItems = () => navItems.map(({ to, label }) => (
+    <NavLink
+      key={to}
+      to={to}
+      className={({ isActive }) => isActive
+        ? 'block py-2 px-3 text-white bg-blue-700 rounded-sm lg:bg-transparent lg:text-blue-500 lg:p-0 lg:border-blue-700 lg:border-b-2 lg:pb-1 transition-colors duration-200'
+        : 'text-black transition-colors duration-200 hover:text-blue-600'}
+      onClick={closeMenu}
+    >
+      {label}
+    </NavLink>
+  ));
 
   const getDashboardPath = (role) => {
     switch (role) {
@@ -68,7 +90,12 @@ const Navbar = () => {
   };
 
   return (
-    <nav className={`w-full z-50 top-0 start-0 pt-2 ${isScrolled ? 'border-b border-gray-200' : ''}`}>
+    <motion.nav
+      initial={reduceMotion ? false : { opacity: 0, y: -8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: reduceMotion ? 0 : 0.35, ease: 'easeOut' }}
+      className={`w-full z-50 top-0 start-0 pt-2 transition-[background-color,border-color,box-shadow] duration-200 ${isScrolled ? 'border-b border-gray-200 bg-white/95 shadow-sm' : 'bg-white'}`}
+    >
       <div className="max-w-screen-2xl w-11/12 flex flex-wrap items-center justify-between mx-auto p-4">
         <Link to={'/'} className="flex items-center space-x-3 rtl:space-x-reverse">
           <img src="https://jobbox-nextjs-v3.vercel.app/assets/imgs/template/jobhub-logo.svg" className="h-8" alt="Flowbite Logo" />
@@ -91,11 +118,15 @@ const Navbar = () => {
                 />
               </button>
               {/* <!-- Dropdown menu --> */}
-              <div
+              <AnimatePresence>
+              {isDropdownOpen && <motion.div
                 id="dropdownAvatar"
-                className={`absolute right-0 mt-2 bg-white divide-y divide-gray-100 rounded-lg shadow-lg w-44 ${isDropdownOpen ? 'block' : 'hidden'
-                  }`}
-                style={{ top: '100%', zIndex: 50 }} // Ensures it stays below the avatar
+                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -5, scale: 0.99 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4, scale: 0.99 }}
+                transition={{ duration: reduceMotion ? 0 : 0.16 }}
+                className="absolute right-0 mt-2 bg-white divide-y divide-gray-100 rounded-lg shadow-lg w-44"
+                style={{ top: '100%', zIndex: 50 }}
               >
                 <div className="px-4 py-3 text-sm text-gray-900">
                   <div>{user?.displayName}</div>
@@ -133,7 +164,8 @@ const Navbar = () => {
                     Sign out
                   </button>
                 </div>
-              </div>
+              </motion.div>}
+              </AnimatePresence>
             </>
           ) : (
             <>
@@ -157,7 +189,7 @@ const Navbar = () => {
             aria-expanded={isMenuOpen}
             onClick={toggleMenu}
           >
-            <span className="sr-only">Open main menu</span>
+            <span className="sr-only">{isMenuOpen ? 'Close main menu' : 'Open main menu'}</span>
             <svg
               className="w-5 h-5"
               aria-hidden="true"
@@ -169,81 +201,30 @@ const Navbar = () => {
             </svg>
           </button>
         </div>
-        <div
-          className={`items-center justify-between ${isMenuOpen ? 'flex' : 'hidden'} w-full lg:flex lg:w-auto lg:order-1`}
-          id="navbar-sticky"
-        >
+        <div className="hidden items-center justify-between w-full lg:flex lg:w-auto lg:order-1">
           <ul className="flex flex-col p-4 lg:p-0 mt-4 font-medium rounded-lg lg:space-x-8 rtl:space-x-reverse lg:flex-row lg:mt-0 lg:border-0">
-            <NavLink
-              to="/"
-              className={({ isActive }) =>
-                isActive
-                  ? 'block py-2 px-3 text-white bg-blue-700 rounded-sm lg:bg-transparent lg:text-blue-500 lg:p-0 lg:border-blue-700 lg:border-b-2 lg:pb-1'
-                  : 'text-black'
-              }
-              onClick={closeMenu} // Close the menu on click
-            >
-              Home
-            </NavLink>
-            <NavLink
-              to="/jobs"
-              className={({ isActive }) =>
-                isActive
-                  ? 'block py-2 px-3 text-white bg-blue-700 rounded-sm lg:bg-transparent lg:text-blue-500 lg:p-0 lg:border-blue-700 lg:border-b-2 lg:pb-1'
-                  : 'text-black'
-              }
-              onClick={closeMenu} // Close the menu on click
-            >
-              Find a Job
-            </NavLink>
-            <NavLink
-              to="/recruiters"
-              className={({ isActive }) =>
-                isActive
-                  ? 'block py-2 px-3 text-white bg-blue-700 rounded-sm lg:bg-transparent lg:text-blue-500 lg:p-0 lg:border-blue-700 lg:border-b-2 lg:pb-1'
-                  : 'text-black'
-              }
-              onClick={closeMenu} // Close the menu on click
-            >
-              Recruiters
-            </NavLink>
-            <NavLink
-              to="/candidates"
-              className={({ isActive }) =>
-                isActive
-                  ? 'block py-2 px-3 text-white bg-blue-700 rounded-sm lg:bg-transparent lg:text-blue-500 lg:p-0 lg:border-blue-700 lg:border-b-2 lg:pb-1'
-                  : 'text-black'
-              }
-              onClick={closeMenu} // Close the menu on click
-            >
-              Candidates
-            </NavLink>
-            <NavLink
-              to="/contact"
-              className={({ isActive }) =>
-                isActive
-                  ? 'block py-2 px-3 text-white bg-blue-700 rounded-sm lg:bg-transparent lg:text-blue-500 lg:p-0 lg:border-blue-700 lg:border-b-2 lg:pb-1'
-                  : 'text-black'
-              }
-              onClick={closeMenu} // Close the menu on click
-            >
-              Contact
-            </NavLink>
-            <NavLink
-              to="/pricing"
-              className={({ isActive }) =>
-                isActive
-                  ? 'block py-2 px-3 text-white bg-blue-700 rounded-sm lg:bg-transparent lg:text-blue-500 lg:p-0 lg:border-blue-700 lg:border-b-2 lg:pb-1'
-                  : 'text-black'
-              }
-              onClick={closeMenu} // Close the menu on click
-            >
-              Pricing Plan
-            </NavLink>
+            {renderNavItems()}
           </ul>
         </div>
+        <AnimatePresence initial={false}>
+          {isMenuOpen && (
+            <motion.div
+              id="navbar-sticky"
+              key="mobile-navigation"
+              initial={reduceMotion ? false : { opacity: 0, height: 0, y: -5 }}
+              animate={{ opacity: 1, height: 'auto', y: 0 }}
+              exit={reduceMotion ? { opacity: 1, height: 0 } : { opacity: 0, height: 0, y: -5 }}
+              transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
+              className="flex w-full overflow-hidden lg:hidden"
+            >
+              <ul className="flex flex-col p-4 mt-4 font-medium rounded-lg w-full">
+                {renderNavItems()}
+              </ul>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
-    </nav>
+    </motion.nav>
   );
 };
 

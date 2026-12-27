@@ -1,8 +1,9 @@
 import { FaFacebookF, FaTwitter, FaLinkedinIn } from "react-icons/fa";
+import { Reveal } from '../motion/MotionPrimitives';
 
 const Footer = () => {
     return (
-        <footer className="w-11/12 max-w-screen-2xl mx-auto py-8">
+        <Reveal as="footer" className="w-11/12 max-w-screen-2xl mx-auto py-8">
             {/* Footer Container */}
             <div className="flex flex-col md:flex-row justify-between gap-6">
                 {/* Left Section - Logo & Social */}
@@ -111,7 +112,7 @@ const Footer = () => {
                     <a href="#" className="text-sm text-gray-700 hover:text-blue-500">Security</a>
                 </div>
             </div>
-        </footer>
+        </Reveal>
     );
 };
 

@@ -1,8 +1,9 @@
 import { Star, MapPin } from "lucide-react"; // Ensure these imports are correct
+import { MotionCard } from '../../motion/MotionPrimitives';
 
 const CandidateCard = ({ candidate }) => {
     return (
-        <div className=" bg-[#f8faff] rounded-xl border border-gray-200 p-6 hover:bg-gray-100">
+        <MotionCard className="bg-[#f8faff] rounded-xl border border-gray-200 p-6 hover:bg-gray-100 transition-[box-shadow,background-color] duration-200 hover:shadow-md">
             {/* Top Section: Profile Picture and Name */}
             <div className="flex items-center mb-4">
                 {/* Profile Picture */}
@@ -64,7 +65,7 @@ const CandidateCard = ({ candidate }) => {
                 </div>
                 <div className="text-gray-800 font-semibold">{candidate.hourlyRate}</div>
             </div>
-        </div>
+        </MotionCard>
     );
 };
 

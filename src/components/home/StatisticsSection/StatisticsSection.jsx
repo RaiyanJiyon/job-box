@@ -1,5 +1,5 @@
-import React from 'react';
 import CountUp from 'react-countup';
+import { Stagger, StaggerItem } from '../../motion/MotionPrimitives';
 
 const statisticsData = [
     {
@@ -30,17 +30,17 @@ const statisticsData = [
 
 const StatisticsSection = () => {
     return (
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-11/12 max-w-screen-2xl mx-auto">
+        <Stagger as="section" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-11/12 max-w-screen-2xl mx-auto">
             {statisticsData.map((item, index) => (
-                <div key={index} className="text-center space-y-2">
+                <StaggerItem key={index} className="text-center space-y-2">
                     <h2 className="text-6xl font-bold text-blue-600">
                         <CountUp end={item.end} duration={10} separator="," suffix={item.suffix} />
                     </h2>
                     <h4 className="text-lg font-bold">{item.title}</h4>
                     <p className="text-gray-600">{item.description}</p>
-                </div>
+                </StaggerItem>
             ))}
-        </section>
+        </Stagger>
     );
 };
 

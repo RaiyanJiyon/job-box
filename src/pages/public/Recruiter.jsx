@@ -5,6 +5,7 @@ import NewsletterSubscription from "../../components/home/NewsletterSubscription
 import useScrollToTop from "../../hooks/useScrollToTop";
 import { Helmet } from "react-helmet-async";
 import PageCover from "../../components/PageCover/PageCover";
+import { Stagger, StaggerItem } from "../../components/motion/MotionPrimitives";
 
 const Recruiter = () => {
     useScrollToTop();
@@ -31,13 +32,13 @@ const Recruiter = () => {
 
             <PageCover backgroundImage="https://i.ibb.co/MDNsJCHy/cover.jpg" title="Browse Companies" description="Discover companies that are actively hiring and find your perfect job match." pageName="Recruiters" nextPageName="Candidates" />
             
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-11/12 max-w-screen-2xl mx-auto mt-16">
+            <Stagger className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-11/12 max-w-screen-2xl mx-auto mt-16">
                 {
                     recruiters.map((recruiter, idx) => (
-                        <RecruiterCard key={idx} recruiter={recruiter} />
+                        <StaggerItem key={idx}><RecruiterCard recruiter={recruiter} /></StaggerItem>
                     ))
                 }
-            </div>
+            </Stagger>
             <div className="mt-16">
                 <NewsAndBlog />
             </div>

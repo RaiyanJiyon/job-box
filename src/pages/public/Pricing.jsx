@@ -6,6 +6,7 @@ import FAQ from "../../components/Pricing/FAQ/FAQ";
 import PricingCard from "../../components/Pricing/PricingCard/PricingCard";
 import useScrollToTop from "../../hooks/useScrollToTop";
 import PageCover from "../../components/PageCover/PageCover";
+import { Reveal } from "../../components/motion/MotionPrimitives";
 
 const Pricing = () => {
     useScrollToTop();
@@ -18,9 +19,9 @@ const Pricing = () => {
 
             <PageCover backgroundImage="https://i.ibb.co/MDNsJCHy/cover.jpg" title="Pricing" description="Pricing built to suits teams of all sizes." pageName="Pricing" nextPageName="Home" />
 
-            <div className="my-20">
+            <Reveal className="my-20">
                 <SectionTitle title="Pricing Table" description="Choose The Best Plan That’s For You" />
-            </div>
+            </Reveal>
 
             <div className="my-20">
                 <PricingCard />
