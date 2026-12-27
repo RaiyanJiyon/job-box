@@ -32,7 +32,7 @@ const Candidate = () => {
 
             <PageCover backgroundImage="https://i.ibb.co/MDNsJCHy/cover.jpg" title="Browse Candidates" description="Find the best candidates for your company. Explore their profiles, see their experience and skills." pageName="Candidates" nextPageName="Contacts" />
 
-            <Stagger key={candidates.length} className="grid items-stretch grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 w-11/12 max-w-screen-2xl mx-auto mt-16">
+            <Stagger key={candidates.length} amount={0.01} className="grid items-stretch grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 w-11/12 max-w-screen-2xl mx-auto mt-16">
                 {
                     candidates.map((candidate, idx) => (
                         <StaggerItem key={idx} className="h-full"><CandidateCard candidate={candidate} /></StaggerItem>

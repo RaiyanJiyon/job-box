@@ -34,7 +34,7 @@ export function Reveal({ children, className = "", direction = "up", delay = 0, 
 }
 
 // eslint-disable-next-line react/prop-types
-export function Stagger({ children, className = "", delayChildren = 0.04, stagger = 0.09, as: Component = motion.div, ...props }) {
+export function Stagger({ children, className = "", delayChildren = 0.04, stagger = 0.09, amount = 0.12, as: Component = motion.div, ...props }) {
     const reduceMotion = useReducedMotion();
     const MotionComponent = typeof Component === "string" ? motion[Component] : Component;
     return (
@@ -42,7 +42,7 @@ export function Stagger({ children, className = "", delayChildren = 0.04, stagge
             className={className}
             initial={reduceMotion ? false : "hidden"}
             whileInView="visible"
-            viewport={{ once: true, amount: 0.12 }}
+            viewport={{ once: true, amount }}
             variants={{
                 hidden: {},
                 visible: { transition: { delayChildren, staggerChildren: reduceMotion ? 0 : stagger } },
