@@ -36,18 +36,20 @@ const JobCardsList = () => {
             </Reveal>
 
             {/* Button Container */}
-            <div className='flex flex-wrap justify-evenly gap-4 max-w-screen-2xl w-11/12 mx-auto mt-6'>
+            <div className='grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 max-w-screen-2xl w-11/12 mx-auto mt-6'>
                 {jobCategories.map(({ name: category, image }) => (
                     <button
                         key={category}
-                        className={`flex items-center gap-1 border font-bold px-2 py-3 rounded-lg text-sm ${activeCategory === category
-                            ? 'border-blue-600'
+                        type="button"
+                        aria-pressed={activeCategory === category}
+                        className={`flex w-full min-h-11 items-center justify-center gap-1 border font-bold px-1.5 sm:px-3 py-2 rounded-lg text-xs sm:text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${activeCategory === category
+                            ? 'border-blue-600 bg-blue-50 text-blue-700'
                             : 'border-gray-500 hover:border-blue-600'
                             }`}
                         onClick={() => setActiveCategory(category)}
                     >
                         <img
-                            className='w-5'
+                            className='w-4 h-4 sm:w-5 sm:h-5 shrink-0'
                             src={image}
                             alt=""
                         />
@@ -60,7 +62,7 @@ const JobCardsList = () => {
             <AnimatePresence mode="wait">
                 <motion.div
                     key={activeCategory}
-                    className='grid items-stretch grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-11/12 max-w-screen-2xl mx-auto mt-14'
+                    className='grid items-stretch grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-11/12 max-w-screen-2xl mx-auto mt-8 sm:mt-14'
                     initial={reduceMotion ? false : { opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={reduceMotion ? undefined : { opacity: 0, y: -5 }}
