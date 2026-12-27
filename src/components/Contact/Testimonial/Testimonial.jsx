@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Autoplay } from "swiper/modules";
+import { Autoplay, Pagination } from "swiper/modules";
 import { useReducedMotion } from 'motion/react';
 import { Reveal } from '../../motion/MotionPrimitives';
 
 // Import Swiper styles
 import "swiper/css";
-import "swiper/css/navigation";
+import "swiper/css/pagination";
 
 const Testimonial = () => {
     const reduceMotion = useReducedMotion();
@@ -36,12 +36,13 @@ const Testimonial = () => {
 
             <Swiper
                 spaceBetween={20}
-                modules={[Navigation, Autoplay]}
+                modules={[Autoplay, Pagination]}
                 autoplay={reduceMotion ? false : {
                     delay: 3000,
-                    disableOnInteraction: false,
+                    disableOnInteraction: true,
                 }}
-                className="mySwiper w-11/12 max-w-screen-2xl mx-auto my-16"
+                pagination={{ clickable: true }}
+                className="mySwiper w-11/12 max-w-screen-2xl mx-auto my-16 pb-8"
                 breakpoints={{
                     0: {
                         slidesPerView: 1,

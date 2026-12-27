@@ -64,9 +64,9 @@ const ManageUsers = () => {
             <Helmet>
                 <title>Manage Users | Job Box</title>
             </Helmet>
-            <div className="relative overflow-x-auto shadow-lg sm:rounded-lg p-4 bg-white">
-                <div className='flex justify-between items-center mb-4'>
-                <h1 className="text-2xl font-bold mb-6 text-gray-800">User Management</h1>
+            <div className="relative rounded-lg bg-white p-4 shadow-lg">
+                <div className='mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
+                <h1 className="text-2xl font-bold text-gray-800">User Management</h1>
                     <div className="relative">
                         <div className="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
                             <svg className="w-4 h-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
@@ -82,13 +82,49 @@ const ManageUsers = () => {
                         <input
                             type="text"
                             id="table-search-users"
-                            className="block p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg w-80 bg-gray-50 focus:ring-blue-500 focus:border-blue-500"
+                            className="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2 ps-10 text-sm text-gray-900 focus:ring-blue-500 focus:border-blue-500 sm:w-80"
                             placeholder="Search for users"
                             value={searchTerm} // Bind input value to state
                             onChange={(e) => setSearchTerm(e.target.value)} // Update state on input change
                         />
                     </div>
                 </div>
+                <div className="space-y-3 md:hidden">
+                    {users.length > 0 ? users.map((user) => (
+                        <article key={user._id} className="rounded-lg border border-gray-200 p-4">
+                            <div className="flex min-w-0 items-center gap-3">
+                                <img className="h-10 w-10 shrink-0 rounded-full" src={user.photoURL} alt="" />
+                                <div className="min-w-0">
+                                    <h2 className="break-words font-semibold text-gray-900">{user.name}</h2>
+                                    <p className="break-all text-sm text-gray-600">{user.email}</p>
+                                </div>
+                            </div>
+                            <dl className="mt-3 grid grid-cols-1 gap-2 text-sm">
+                                <div>
+                                    <dt className="font-medium text-gray-500">Username</dt>
+                                    <dd className="break-words text-gray-800">{user.username || 'Not provided'}</dd>
+                                </div>
+                                <div>
+                                    <dt className="font-medium text-gray-500">Role</dt>
+                                    <dd className="capitalize text-gray-800">{user.role}</dd>
+                                </div>
+                            </dl>
+                            <div className="mt-4 flex gap-3">
+                                <button type="button" className="min-h-11 flex-1 rounded-md border border-blue-700 px-3 py-2 font-medium text-blue-700 hover:bg-blue-50">Edit</button>
+                                <button
+                                    type="button"
+                                    onClick={() => handleUserDelete(user._id)}
+                                    className="min-h-11 flex-1 rounded-md border border-red-600 px-3 py-2 font-medium text-red-700 hover:bg-red-50"
+                                >
+                                    Delete
+                                </button>
+                            </div>
+                        </article>
+                    )) : (
+                        <p className="rounded-lg border border-gray-200 p-4 text-center text-gray-600">No users found.</p>
+                    )}
+                </div>
+                <div className="hidden overflow-x-auto md:block">
                 <table className="w-full text-sm text-left text-gray-500">
                     <thead className="text-xs text-gray-700 uppercase bg-gray-100">
                         <tr>
@@ -130,6 +166,7 @@ const ManageUsers = () => {
                         }
                     </tbody>
                 </table>
+                </div>
             </div>
         </div>
     );

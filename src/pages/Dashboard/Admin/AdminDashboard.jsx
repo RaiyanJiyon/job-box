@@ -28,7 +28,7 @@ const Dashboard = () => {
     }
 
     return (
-        <div className="p-6">
+        <div className="p-3 sm:p-6">
             <Helmet>
                 <title>Admin Dashboard | Job Box</title>
             </Helmet>
@@ -65,7 +65,33 @@ const Dashboard = () => {
             {/* Featured Jobs Table */}
             <div className="overflow-x-auto mt-10">
                 <h2 className="text-xl font-semibold mb-4">Featured Job Listings</h2>
-                <table className="w-full text-sm text-left text-gray-500">
+                <div className="space-y-3 md:hidden">
+                    {featuredJobs.length > 0 ? featuredJobs.map((job) => (
+                        <article key={job._id} className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+                            <div className="flex min-w-0 items-center gap-3">
+                                <img className="h-10 w-10 shrink-0 object-contain" src={job.logo} alt="" />
+                                <div className="min-w-0">
+                                    <h3 className="break-words font-semibold text-gray-900">{job.position}</h3>
+                                    <p className="break-words text-sm text-gray-600">{job.company}</p>
+                                </div>
+                            </div>
+                            <dl className="mt-3 grid grid-cols-1 gap-2 text-sm">
+                                <div><dt className="font-medium text-gray-500">Location</dt><dd className="break-words text-gray-800">{job.location}</dd></div>
+                                <div><dt className="font-medium text-gray-500">Employment</dt><dd className="text-gray-800">{job.employmentType}</dd></div>
+                                <div><dt className="font-medium text-gray-500">Work type</dt><dd className="text-gray-800">{job.workType}</dd></div>
+                                <div><dt className="font-medium text-gray-500">Salary</dt><dd className="text-gray-800">${job.salary}</dd></div>
+                                <div><dt className="font-medium text-gray-500">Posted</dt><dd className="text-gray-800">{new Date(job.postedTime).toLocaleDateString()}</dd></div>
+                            </dl>
+                            <div className="mt-4 flex gap-3">
+                                <button type="button" className="min-h-11 flex-1 rounded-md border border-blue-700 px-3 py-2 font-medium text-blue-700 hover:bg-blue-50">Edit</button>
+                                <button type="button" className="min-h-11 flex-1 rounded-md border border-red-600 px-3 py-2 font-medium text-red-700 hover:bg-red-50">Delete</button>
+                            </div>
+                        </article>
+                    )) : (
+                        <p className="rounded-lg border border-gray-200 bg-white p-4 text-center text-gray-600">No featured jobs found.</p>
+                    )}
+                </div>
+                <table className="hidden w-full text-sm text-left text-gray-500 md:table">
                     <thead className="text-xs text-gray-700 uppercase bg-gray-100">
                         <tr>
                             <th className="px-6 py-3">Company</th>

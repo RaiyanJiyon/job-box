@@ -69,14 +69,14 @@ const Login = () => {
                         />
                         {errors.password && <span className='text-red-500'>{errors.password.message}</span>}
                     </div>
-                    <div className="flex justify-between items-start mb-6">
-                        <div className="flex items-start mb-5">
-                            <div className="flex items-center h-5">
+                    <div className="mb-6 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+                        <div className="flex min-h-11 items-center">
+                            <div className="flex h-11 items-center">
                                 <input id="remember" type="checkbox" value="" className="w-4 h-4 border border-gray-300 rounded-sm bg-gray-50 focus:ring-3 focus:ring-blue-300" />
                             </div>
-                            <label htmlFor="remember" className="ms-2 text-sm font-medium text-gray-900">Remember me</label>
+                            <label htmlFor="remember" className="ms-2 inline-flex min-h-11 items-center text-sm font-medium text-gray-900">Remember me</label>
                         </div>
-                        <Link to={'/recover-password'} className='text-sm text-gray-900'>Forget Password</Link>
+                        <Link to={'/recover-password'} className='inline-flex min-h-11 items-center text-sm text-gray-900'>Forget Password</Link>
                     </div>
                     <button type="submit" className="w-full text-white bg-[#05264e] hover:bg-[#3c65f5] font-medium rounded-lg text-sm px-2 sm:px-5 py-3 text-center">
                         Login

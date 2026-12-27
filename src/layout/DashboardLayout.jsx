@@ -8,15 +8,17 @@ const DashboardLayout = () => {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
     return (
-        <div className="flex h-screen">
+        <div className="flex h-screen min-w-0">
             {/* Sidebar */}
             <DashboardNav isSidebarOpen={isSidebarOpen} toggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)} />
 
             {/* Main Content */}
-            <div className="flex-1 transition-all duration-300 ml-10 md:ml-0 p-6 overflow-y-auto">
+            <main className="relative min-w-0 flex-1 overflow-y-auto p-3 pt-16 md:p-6">
                 {/* Mobile Menu Button */}
                 <button
-                    className="md:hidden absolute left-2 bg-blue-500 text-white p-2 rounded"
+                    type="button"
+                    aria-label={isSidebarOpen ? "Close dashboard navigation" : "Open dashboard navigation"}
+                    className="md:hidden absolute left-3 top-3 flex h-11 w-11 items-center justify-center rounded bg-blue-500 text-white"
                     onClick={() => setIsSidebarOpen(!isSidebarOpen)}
                 >
                     <AiOutlineMenu size={24} />
@@ -27,7 +29,7 @@ const DashboardLayout = () => {
                         <Outlet />
                     </Suspense>
                 </div>
-            </div>
+            </main>
         </div>
     );
 };

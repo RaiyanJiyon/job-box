@@ -12,7 +12,7 @@ const JobSeekerDashboard = () => {
     const applicationStats = [];
 
     return (
-        <div className="p-6">
+        <div className="p-3 sm:p-6">
             <Helmet>
                 <title>Job Seeker Dashboard | Job Box</title>
             </Helmet>
@@ -51,9 +51,9 @@ const JobSeekerDashboard = () => {
                 <h2 className="text-xl font-semibold mb-4">Recently Applied Jobs</h2>
                 <ul className="space-y-2">
                     {appliedJobs.length > 0 ? appliedJobs.slice(0, 5).map((job) => (
-                        <li key={job._id} className="border-b py-2 flex justify-between text-gray-700">
-                            <span>{job.jobPosition} at {job.jobCompany}</span>
-                            <span className="text-gray-500">{new Date(job.appliedAt).toLocaleDateString()}</span>
+                        <li key={job._id} className="border-b py-2 flex flex-col gap-1 text-gray-700 sm:flex-row sm:justify-between">
+                            <span className="break-words">{job.jobPosition} at {job.jobCompany}</span>
+                            <span className="text-sm text-gray-500 sm:whitespace-nowrap">{new Date(job.appliedAt).toLocaleDateString()}</span>
                         </li>
                     )) : <p className="text-gray-500">No applications yet.</p>}
                 </ul>

@@ -86,7 +86,12 @@ const DashboardNav = ({ isSidebarOpen, toggleSidebar }) => {
                         </div>
                     </div>
                 </div>
-                <button onClick={toggleSidebar} className="md:hidden text-blue-600">
+                <button
+                    type="button"
+                    aria-label="Close dashboard navigation"
+                    onClick={toggleSidebar}
+                    className="md:hidden flex h-11 w-11 items-center justify-center text-blue-600"
+                >
                     <IoIosArrowRoundForward size={30} />
                 </button>
             </div>

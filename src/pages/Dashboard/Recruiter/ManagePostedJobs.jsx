@@ -66,8 +66,38 @@ const ManagePostedJobs = () => {
 
     return (
         <div>
-            <div className="relative overflow-x-auto shadow-lg sm:rounded-lg p-4 bg-white">
+            <div className="relative rounded-lg bg-white p-4 shadow-lg">
                 <h1 className="text-2xl font-bold mb-6 text-gray-800">Manage Jobs</h1>
+                <div className="space-y-3 md:hidden">
+                    {manageJobs.length > 0 ? manageJobs.map((job) => (
+                        <article key={job._id} className="rounded-lg border border-gray-200 p-4">
+                            <div className="flex min-w-0 items-center gap-3">
+                                <img className="h-10 w-10 shrink-0 object-contain" src={job.logo} alt="" />
+                                <div className="min-w-0">
+                                    <h2 className="break-words font-semibold text-gray-900">{job.position}</h2>
+                                    <p className="break-words text-sm text-gray-600">{job.company}</p>
+                                </div>
+                            </div>
+                            <dl className="mt-3 grid grid-cols-1 gap-2 text-sm">
+                                <div><dt className="font-medium text-gray-500">Location</dt><dd className="break-words text-gray-800">{job.location}</dd></div>
+                                <div><dt className="font-medium text-gray-500">Employment</dt><dd className="text-gray-800">{job.employmentType}</dd></div>
+                                <div><dt className="font-medium text-gray-500">Work type</dt><dd className="text-gray-800">{job.workType}</dd></div>
+                                <div><dt className="font-medium text-gray-500">Salary</dt><dd className="text-gray-800">${job.salary}</dd></div>
+                                <div><dt className="font-medium text-gray-500">Posted</dt><dd className="text-gray-800">{new Date(job.postedTime).toLocaleDateString()}</dd></div>
+                            </dl>
+                            <button
+                                type="button"
+                                onClick={() => handleJobDelete(job._id)}
+                                className="mt-4 min-h-11 w-full rounded-md border border-red-600 px-3 py-2 font-medium text-red-700 hover:bg-red-50"
+                            >
+                                Delete job
+                            </button>
+                        </article>
+                    )) : (
+                        <p className="rounded-lg border border-gray-200 p-4 text-center text-gray-600">No jobs found.</p>
+                    )}
+                </div>
+                <div className="hidden overflow-x-auto md:block">
                 <table className="w-full text-sm text-left text-gray-500">
                     <thead className="text-xs text-gray-700 uppercase bg-gray-100">
                         <tr>
@@ -112,6 +142,7 @@ const ManagePostedJobs = () => {
                         )}
                     </tbody>
                 </table>
+                </div>
             </div>
         </div>
     );

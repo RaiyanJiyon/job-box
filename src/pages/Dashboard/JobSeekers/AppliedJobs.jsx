@@ -50,8 +50,29 @@ const AppliedJobs = () => {
                 <title>Applied Jobs | Job Box</title>
             </Helmet>
 
-            <div className="relative overflow-x-auto shadow-lg sm:rounded-lg p-4 bg-white">
-            <h1 className="text-2xl font-bold mb-6 text-gray-800">Applied Jobs</h1>
+            <div className="relative rounded-lg bg-white p-4 shadow-lg">
+                <h1 className="mb-6 text-2xl font-bold text-gray-800">Applied Jobs</h1>
+                <div className="space-y-3 md:hidden">
+                    {jobs.length > 0 ? jobs.map((job) => (
+                        <article key={job._id} className="rounded-lg border border-gray-200 p-4">
+                            <h2 className="break-words font-semibold text-gray-900">{job.jobPosition}</h2>
+                            <p className="mt-1 break-words text-sm text-gray-600">{job.jobCompany}</p>
+                            <dl className="mt-3">
+                                <dt className="text-xs font-medium uppercase text-gray-500">Phone</dt>
+                                <dd className="break-words text-sm text-gray-700">{job.phone || 'Not provided'}</dd>
+                            </dl>
+                            <button
+                                onClick={() => handleDeleteAppliedJob(job._id)}
+                                className="mt-4 min-h-11 w-full rounded-md border border-red-600 px-4 py-2 font-medium text-red-700 hover:bg-red-50"
+                            >
+                                Cancel Application
+                            </button>
+                        </article>
+                    )) : (
+                        <p className="rounded-lg border border-gray-200 p-4 text-center text-gray-600">No applied jobs found.</p>
+                    )}
+                </div>
+                <div className="hidden overflow-x-auto md:block">
                 <table className="w-full text-sm text-left text-gray-500">
                     <thead className="text-xs text-gray-700 uppercase bg-gray-100">
                         <tr>
@@ -87,6 +108,7 @@ const AppliedJobs = () => {
                         )}
                     </tbody>
                 </table>
+                </div>
             </div>
         </div>
     );

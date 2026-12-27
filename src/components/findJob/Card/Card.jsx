@@ -1,10 +1,8 @@
 import { LuClock8 } from "react-icons/lu";
 import { PiMapPinLight, PiSuitcaseSimple } from "react-icons/pi";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const Card = ({ job }) => {
-    const navigate = useNavigate();
-
     return (
         <div className="flex h-full flex-col bg-white border border-gray-200 rounded-lg shadow-lg px-6 py-6 pb-4 hover:shadow-xl transition-shadow duration-300 hover:bg-gray-100">
             {/* Company Info */}
@@ -53,13 +51,11 @@ const Card = ({ job }) => {
                 <p className="text-lg font-bold text-blue-700">
                     ${job.salary}<sub className="text-gray-500 font-normal">/Hour</sub>
                 </p>
-                <Link to={`/job-details/${job._id}`}>
-                    <button
-                        type="button"
-                        className="text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-md text-sm px-5 py-2 transition-all duration-300"
-                    >
-                        Apply Now
-                    </button>
+                <Link
+                    to={`/job-details/${job._id}`}
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md bg-blue-600 px-5 py-2 text-sm font-medium text-white transition-all duration-300 hover:bg-blue-700"
+                >
+                    Apply Now
                 </Link>
             </div>
         </div>

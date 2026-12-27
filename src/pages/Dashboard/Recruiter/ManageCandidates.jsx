@@ -78,8 +78,57 @@ const ManageCandidates = () => {
             <Helmet>
                 <title>Manage Candidates | Job Box</title>
             </Helmet>
-            <div className="relative overflow-x-auto shadow-lg sm:rounded-lg p-4 bg-white">
+            <div className="relative rounded-lg bg-white p-4 shadow-lg">
                 <h1 className="text-2xl font-bold mb-6 text-gray-800">Manage Candidates</h1>
+                <div className="space-y-3 md:hidden">
+                    {candidates.length > 0 ? candidates.map((candidate) => {
+                        const resumeUrl = getSafeResumeUrl(candidate.resume);
+                        return (
+                            <article key={candidate._id} className="rounded-lg border border-gray-200 p-4">
+                                <h2 className="break-words font-semibold text-gray-900">{candidate.fullName}</h2>
+                                <a href={`mailto:${candidate.email}`} className="mt-1 block break-all text-sm text-blue-700 underline">
+                                    {candidate.email}
+                                </a>
+                                <dl className="mt-3 space-y-2 text-sm">
+                                    <div>
+                                        <dt className="font-medium text-gray-500">Phone</dt>
+                                        <dd className="break-words text-gray-800">{candidate.phone}</dd>
+                                    </div>
+                                    <div>
+                                        <dt className="font-medium text-gray-500">Applied for</dt>
+                                        <dd className="break-words text-gray-800">{candidate.jobPosition} at {candidate.jobCompany}</dd>
+                                    </div>
+                                    <div>
+                                        <dt className="font-medium text-gray-500">Applied at</dt>
+                                        <dd className="text-gray-800">{new Date(candidate.appliedAt).toLocaleDateString()}</dd>
+                                    </div>
+                                </dl>
+                                <div className="mt-4 flex flex-col gap-2">
+                                    {resumeUrl && (
+                                        <a
+                                            href={resumeUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex min-h-11 items-center justify-center rounded-md border border-blue-700 px-4 py-2 text-center font-medium text-blue-700 hover:bg-blue-50"
+                                        >
+                                            View Resume
+                                        </a>
+                                    )}
+                                    <button
+                                        type="button"
+                                        onClick={() => handleCandidateCancel(candidate._id)}
+                                        className="min-h-11 rounded-md border border-red-600 px-4 py-2 font-medium text-red-700 hover:bg-red-50"
+                                    >
+                                        Cancel Application
+                                    </button>
+                                </div>
+                            </article>
+                        );
+                    }) : (
+                        <p className="rounded-lg border border-gray-200 p-4 text-center text-gray-600">No candidates found.</p>
+                    )}
+                </div>
+                <div className="hidden overflow-x-auto md:block">
                 <table className="w-full text-sm text-left text-gray-500">
                     <thead className="text-xs text-gray-700 uppercase bg-gray-100">
                         <tr>
@@ -143,6 +192,7 @@ const ManageCandidates = () => {
                         )}
                     </tbody>
                 </table>
+                </div>
             </div>
         </div>
     );
