@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react";
-import useAxiosPublic from "../../../hooks/useAxiosPublic";
 import Loader from "../../../components/common/Loader/Loader";
 import useAuth from "../../../hooks/useAuth";
 import Swal from "sweetalert2";
+import { deleteJob, getPostedJobs } from "../../../services/mockData";
 
 
 const ManagePostedJobs = () => {
     const [manageJobs, setManageJobs] = useState([]);
-    const axiosPublic = useAxiosPublic();
     const { user } = useAuth();
     const [loading, setLoading] = useState(true);
 
@@ -15,17 +14,21 @@ const ManagePostedJobs = () => {
         const fetchJobs = async () => {
             try {
                 setLoading(true);
-                const response = await axiosPublic.get(`/jobs/applied-by-email/${user?.email}`);
-                if (response.status === 200) {
-                    setManageJobs(response.data); // Update state with fetched jobs
-                }
+                setManageJobs(await getPostedJobs(user.email));
             } catch (error) {
                 console.error("Error fetching jobs:", error);
+            } finally {
+                setLoading(false);
             }
-            setLoading(false);
         };
-        fetchJobs();
-    }, [axiosPublic]);
+
+        if (user?.email) {
+            fetchJobs();
+        } else {
+            setLoading(false);
+            setManageJobs([]);
+        }
+    }, [user?.email]);
 
     const handleJobDelete = jobId => {
         Swal.fire({
@@ -39,8 +42,8 @@ const ManagePostedJobs = () => {
         }).then(async (result) => {
             if (result.isConfirmed) {
                 try {
-                    const response = await axiosPublic.delete(`/jobs/${jobId}`);
-                    if (response.status === 200) {
+                    const deleted = await deleteJob(jobId);
+                    if (deleted) {
                         // Remove the deleted job from the state
                         setManageJobs((prevJobs) => prevJobs.filter((job) => job._id !== jobId));
                         Swal.fire({

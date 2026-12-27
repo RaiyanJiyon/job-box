@@ -28,7 +28,7 @@ const NewsAndBlog = () => {
                             <Link className=''>
                                 <img className="w-full rounded-lg transition-transform duration-500 ease-in-out transform hover:scale-110" src={`${news.image}`} alt={`${news.title} image`} />
                             </Link>
-                            <button type="button" class="my-5 px-3 py-1 text-xs font-medium text-center text-blue-400 hover:text-black bg-[#e0e6f7] rounded-md hover:bg-[#e0e6f1]">{news.category}</button>
+                            <button type="button" className="my-5 px-3 py-1 text-xs font-medium text-center text-blue-400 hover:text-black bg-[#e0e6f7] rounded-md hover:bg-[#e0e6f1]">{news.category}</button>
                             <div className="">
                                 <a href="#">
                                     <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900">
@@ -39,20 +39,20 @@ const NewsAndBlog = () => {
                                     {news.description}
                                 </p>
 
-                                <div class="py-3 sm:py-4">
-                                    <div class="flex items-center">
-                                        <div class="shrink-0">
+                                <div className="py-3 sm:py-4">
+                                    <div className="flex items-center">
+                                        <div className="shrink-0">
                                             <img src={`${news.author.photoUrl}`} alt={`${news.author.name} image`} />
                                         </div>
-                                        <div class="flex-1 min-w-0 ms-4">
-                                            <p class="text-sm font-medium text-gray-900 truncate dark:text-white">
+                                        <div className="flex-1 min-w-0 ms-4">
+                                            <p className="text-sm font-medium text-gray-900 truncate dark:text-white">
                                             {news.author.name}
                                             </p>
-                                            <p class="text-sm text-gray-500 truncate dark:text-gray-400">
+                                            <p className="text-sm text-gray-500 truncate dark:text-gray-400">
                                                 {news.postedDate}
                                             </p>
                                         </div>
-                                        <div class="inline-flex items-center text-base font-semibold text-gray-900 dark:text-white">
+                                        <div className="inline-flex items-center text-base font-semibold text-gray-900 dark:text-white">
                                             {news.timeToRead}
                                         </div>
                                     </div>

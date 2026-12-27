@@ -8,7 +8,10 @@ const FAQ = () => {
     useEffect(() => {
         const fetchQuestions = async () => {
             try {
-                const response = await fetch('/public/FAQ.json');
+                const response = await fetch('/FAQ.json');
+                if (!response.ok) {
+                    throw new Error(`Failed to load FAQs: ${response.status}`);
+                }
                 const data = await response.json();
                 setReviews(data);
             } catch (error) {

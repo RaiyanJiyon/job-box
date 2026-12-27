@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
-import useAxiosPublic from "./useAxiosPublic";
 import useAuth from "./useAuth";
+import { getPostedJobs } from "../services/mockData";
 
 const usePostedJobs = () => {
     const [manageJobs, setManageJobs] = useState([]);
-    const axiosPublic = useAxiosPublic();
     const { user } = useAuth();
     const [loading, setLoading] = useState(true);
 
@@ -12,20 +11,21 @@ const usePostedJobs = () => {
         const fetchJobs = async () => {
             try {
                 setLoading(true);
-                const response = await axiosPublic.get(`/jobs/applied-by-email/${user?.email}`);
-                if (response.status === 200) {
-                    setManageJobs(response.data);
-                }
+                setManageJobs(await getPostedJobs(user.email));
             } catch (error) {
                 console.error("Error fetching jobs:", error);
+            } finally {
+                setLoading(false);
             }
-            setLoading(false);
         };
 
         if (user?.email) {
             fetchJobs();
+        } else {
+            setManageJobs([]);
+            setLoading(false);
         }
-    }, [axiosPublic, user?.email]);
+    }, [user?.email]);
 
     return { manageJobs, loading };
 };

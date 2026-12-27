@@ -1,9 +1,9 @@
-import React, { useEffect, useState, useRef } from 'react'; // Import useRef
+import { useEffect, useState, useRef } from 'react';
 import { FaFacebookF, FaLinkedinIn, FaTwitter, FaWhatsapp } from 'react-icons/fa';
 import { useLoaderData } from 'react-router-dom';
 import useScrollToTop from '../../hooks/useScrollToTop';
 import FeaturedJobs from '../../components/JobDetails/FeaturedJobs/FeaturedJobs';
-import useAxiosPublic from '../../hooks/useAxiosPublic';
+import { getJobs, saveJobForUser } from '../../services/mockData';
 import SimilarJobs from '../../components/JobDetails/SimilarJobs/SimilarJobs';
 import { Helmet } from 'react-helmet-async';
 import useCurrentUser from '../../hooks/useCurrentUser';
@@ -20,9 +20,8 @@ const JobDetails = () => {
     const [jobs, setJobs] = useState([]);
     const [similarJobs, setSimilarJobs] = useState([]);
     const [isModalOpen, setIsModalOpen] = useState(false); // State for modal visibility
-    const axiosPublic = useAxiosPublic();
     const job = useLoaderData();
-    const { category } = job;
+    const { category } = job ?? {};
     const { currentUser } = useCurrentUser();
 
     // Create a ref for the "Apply Now" button
@@ -31,8 +30,7 @@ const JobDetails = () => {
     useEffect(() => {
         const fetchSimilarJobs = async () => {
             try {
-                const response = await axiosPublic.get('/jobs');
-                setJobs(response.data);
+                setJobs(await getJobs());
             } catch (error) {
                 console.error(error.message);
             }
@@ -55,27 +53,10 @@ const JobDetails = () => {
             return;
         }
         try {
-            const userId = currentUser._id; // Get the current user's ID
-            const jobId = job._id; // Extract the jobId from the job object
-            const jobCategory = job.category;
-            const jobCompany = job.company;
-            const jobLogo = job.logo;
-            const jobLocation = job.location;
-            const jobPosition = job.position;
-            const response = await axiosPublic.post("/saved-jobs", { userId, jobId, jobCategory, jobCompany, jobLogo, jobLocation, jobPosition });
-            if (response.status === 201) {
-                SuccessToaster("Job saved successfully.");
-            } else {
-                throw new Error("Failed to save job.");
-            }
+            await saveJobForUser(currentUser._id, job);
+            SuccessToaster("Job saved successfully.");
         } catch (error) {
-            if (error.response && error.response.status === 409) {
-                // Handle duplicate job save attempt
-                ErrorToaster("This job is already saved.");
-            } else {
-                console.error("Failed to save job. Please try again:", error.message);
-                ErrorToaster("Failed to save job. Please try again.");
-            }
+            ErrorToaster(error.message);
         }
     };
 

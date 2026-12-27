@@ -1,57 +1,18 @@
-import React from 'react';
 import useAuth from '../../../hooks/useAuth';
 import SuccessToaster from '../Toaster/SuccessToaster';
 import ErrorToaster from '../Toaster/ErrorToaster';
 import { useNavigate } from 'react-router-dom';
-import useAxiosPublic from '../../../hooks/useAxiosPublic';
-import { updateProfile } from 'firebase/auth';
+import { UserRound } from 'lucide-react';
 
 const WelcomeAuth = ({ welcomeMessage, title, description }) => {
-    const { signInUserWithGoogle } = useAuth();
+    const { signInDemoUser } = useAuth();
     const navigate = useNavigate();
-    const axiosPublic = useAxiosPublic();
 
-    const handleGoogleSignIn = async () => {
+    const handleDemoSignIn = async () => {
         try {
-            const result = await signInUserWithGoogle();
-            const user = result?.user;
-
-            if (user) {
-                let existingUser = null;
-
-                try {
-                    // Check if the user already exists
-                    const response = await axiosPublic.get(`/users?email=${user.email}`);
-                    existingUser = response.data;
-                } catch (error) {
-                    if (error.response && error.response.status === 404) {
-                        existingUser = null; // ✅ Handle 404 gracefully
-                    } else {
-                        throw error; // Other errors should be thrown
-                    }
-                }
-
-                if (!existingUser) {
-                    // Create a new user with "job seeker" role
-                    const newUser = {
-                        name: user.displayName,
-                        email: user.email,
-                        username: user.displayName,
-                        photoURL: user.photoURL,
-                        role: "job seeker", // Default role = Job Seeker
-                    };
-
-                    await axiosPublic.post('/users', newUser);
-                }
-
-                await updateProfile(user, {
-                    displayName: user.displayName,
-                    photoURL: user.photoURL
-                });
-
-                SuccessToaster("Successfully signed in with Google.");
-                navigate('/');
-            }
+            await signInDemoUser();
+            SuccessToaster("Signed in with the local demo account.");
+            navigate('/');
         } catch (error) {
             ErrorToaster(error.message);
         }
@@ -64,9 +25,9 @@ const WelcomeAuth = ({ welcomeMessage, title, description }) => {
             <h1 className='text-4xl font-bold mb-3'>{title}</h1>
             <p className='text-sm text-gray-500 font-medium'>{description}</p>
 
-            <button onClick={handleGoogleSignIn} className="flex items-center justify-center gap-1 border border-blue-100 px-4 py-3 rounded-lg cursor-pointer mt-8 w-full">
-                <img className='w-8' src="https://i.ibb.co.com/whS1vc78/Google-Icons-09-1024.webp" alt="" />
-                <span className="text-sm font-medium hover:text-blue-600">Log in with Google</span>
+            <button onClick={handleDemoSignIn} className="flex items-center justify-center gap-2 border border-blue-100 px-4 py-3 rounded-lg cursor-pointer mt-8 w-full">
+                <UserRound className="w-5 h-5 text-blue-600" aria-hidden="true" />
+                <span className="text-sm font-medium hover:text-blue-600">Continue as demo job seeker</span>
             </button>
 
             <div className="flex items-center my-4">

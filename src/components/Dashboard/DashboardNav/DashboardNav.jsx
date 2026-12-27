@@ -1,47 +1,26 @@
-import React, { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { IoIosArrowRoundForward } from "react-icons/io";
 import { AiOutlineHome, AiOutlineDashboard, AiOutlineUser } from "react-icons/ai";
 import { MdWorkOutline, MdOutlineSaveAlt, MdPostAdd } from "react-icons/md";
-import useAuth from "../../../hooks/useAuth";
-import useAxiosSecure from "../../../hooks/useAxiosSecure";
 import { FaRegUserCircle } from "react-icons/fa";
 import useCurrentUser from "../../../hooks/useCurrentUser";
 
 const DashboardNav = ({ isSidebarOpen, toggleSidebar }) => {
-    const { user } = useAuth();
-    const {currentUser} = useCurrentUser();
-    const axiosSecure = useAxiosSecure();
-    const [userData, setUserData] = useState(null);
-
-    // Fetch user data
-    useEffect(() => {
-        const fetchUserData = async () => {
-            try {
-                const response = await axiosSecure.get(`/users/${user?.email}`);
-                if (response.data) {
-                    setUserData(response.data);
-                }
-            } catch (error) {
-                console.error("Error fetching user data:", error);
-            }
-        };
-        fetchUserData();
-    }, [axiosSecure, user]);
+    const { currentUser } = useCurrentUser();
 
     // Get navigation items based on user role
     const getNavItems = () => {
-        if (!userData) return null;
+        if (!currentUser) return null;
         let navLinks = [];
 
-        if (userData?.role === "admin") {
+        if (currentUser.role === "admin") {
             navLinks = [
                 { name: "Home", path: "/", icon: <AiOutlineHome /> },
                 { name: "Dashboard", path: "/dashboard/admin/dashboard", icon: <AiOutlineDashboard /> },
                 { name: "Manage Users", path: "/dashboard/admin/manage-users", icon: <AiOutlineUser /> },
                 { name: "Manage Jobs", path: "/dashboard/admin/manage-jobs", icon: <MdWorkOutline /> },
             ];
-        } else if (userData?.role === "job seeker") {
+        } else if (currentUser.role === "job seeker") {
             navLinks = [
                 { name: "Home", path: "/", icon: <AiOutlineHome /> },
                 { name: "Dashboard", path: "/dashboard/job-seeker/dashboard", icon: <AiOutlineDashboard /> },
@@ -50,7 +29,7 @@ const DashboardNav = ({ isSidebarOpen, toggleSidebar }) => {
                 { name: "Applied Jobs", path: "/dashboard/job-seeker/applied-jobs", icon: <MdPostAdd /> },
                 { name: "Profile", path: "/dashboard/profile", icon: <AiOutlineUser /> },
             ];
-        } else if (userData?.role === "recruiter") {
+        } else if (currentUser.role === "recruiter") {
             navLinks = [
                 { name: "Home", path: "/", icon: <AiOutlineHome /> },
                 { name: "Dashboard", path: "/dashboard/recruiter/dashboard", icon: <AiOutlineDashboard /> },
@@ -91,14 +70,18 @@ const DashboardNav = ({ isSidebarOpen, toggleSidebar }) => {
                 <div className="text-lg font-semibold text-blue-600">
                     <div className="flex items-center">
                         <div className="shrink-0">
-                            <img className="w-8 h-8 rounded-full" src={`${currentUser?.photoURL}`} alt="Neil image" />
+                            {currentUser?.photoURL ? (
+                                <img className="w-8 h-8 rounded-full" src={currentUser.photoURL} alt="User profile" />
+                            ) : (
+                                <div className="w-8 h-8 rounded-full bg-blue-100" aria-hidden="true" />
+                            )}
                         </div>
                         <div className="flex-1 min-w-0 ms-4">
                             <p className="text-sm font-medium text-gray-900 truncate">
-                                {user?.displayName}
+                                {currentUser?.name || "Loading profile..."}
                             </p>
                             <p className="text-sm text-gray-500 truncate">
-                                {user?.email}
+                                {currentUser?.email}
                             </p>
                         </div>
                     </div>

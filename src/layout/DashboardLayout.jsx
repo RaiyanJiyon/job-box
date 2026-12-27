@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import { Suspense, useState } from "react";
 import { Outlet } from "react-router-dom";
 import DashboardNav from "../components/Dashboard/DashboardNav/DashboardNav";
 import { AiOutlineMenu } from "react-icons/ai";
+import Loader from "../components/common/Loader/Loader";
 
 const DashboardLayout = () => {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -22,7 +23,9 @@ const DashboardLayout = () => {
                 </button>
 
                 <div>
-                    <Outlet />
+                    <Suspense fallback={<Loader />}>
+                        <Outlet />
+                    </Suspense>
                 </div>
             </div>
         </div>

@@ -1,27 +1,19 @@
-import React, { useEffect, useState } from 'react';
-import useAxiosSecure from '../../../hooks/useAxiosSecure';
-import SectionTitle from '../../../components/common/SectionTitle';
+import { useEffect, useState } from 'react';
 import Swal from 'sweetalert2';
 import { Helmet } from 'react-helmet-async';
 import Loader from '../../../components/common/Loader/Loader';
+import { deleteUser, getUsers } from '../../../services/mockData';
 
 const ManageUsers = () => {
     const [users, setUsers] = useState([]);
     const [searchTerm, setSearchTerm] = useState(''); // State for search term
-    const axiosSecure = useAxiosSecure();
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         const fetchUsers = async () => {
             try {
                 setLoading(true)
-                const response = await axiosSecure.get('/users', {
-                    params: {
-                        email: searchTerm || undefined, // Pass search term as email
-                        name: searchTerm || undefined   // Pass search term as name
-                    }
-                });
-                setUsers(response.data);
+                setUsers(await getUsers(searchTerm));
             } catch (error) {
                 console.error(error.message);
             } finally {
@@ -29,7 +21,7 @@ const ManageUsers = () => {
             }
         };
         fetchUsers();
-    }, [searchTerm]); // Trigger fetch when searchTerm changes
+    }, [searchTerm]);
 
     const handleUserDelete = id => {
         Swal.fire({
@@ -43,9 +35,9 @@ const ManageUsers = () => {
         }).then(async (result) => {
             if (result.isConfirmed) {
                 try {
-                    const response = await axiosSecure.delete(`/users/${id}`);
-                    if (response) {
-                        setUsers(users.filter(user => user._id !== id));
+                    const deleted = await deleteUser(id);
+                    if (deleted) {
+                        setUsers(currentUsers => currentUsers.filter(user => user._id !== id));
                         Swal.fire({
                             title: "Deleted!",
                             text: "User has been deleted.",
@@ -55,7 +47,7 @@ const ManageUsers = () => {
                 } catch (error) {
                     Swal.fire({
                         title: "Error!",
-                        text: "Failed to delete user.",
+                        text: error.message,
                         icon: "error"
                     });
                 }

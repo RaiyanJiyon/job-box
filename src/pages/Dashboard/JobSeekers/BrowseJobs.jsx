@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import useAxiosPublic from '../../../hooks/useAxiosPublic';
+import { searchJobs } from '../../../services/mockData';
 import useScrollToTop from '../../../hooks/useScrollToTop';
 import Card from '../../../components/findJob/Card/Card';
 import { Helmet } from 'react-helmet-async';
@@ -12,26 +12,14 @@ const FindJobs = () => {
     const [loading, setLoading] = useState(true);
     const [currentPage, setCurrentPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
-    const axiosPublic = useAxiosPublic();
 
     useEffect(() => {
         const fetchJobs = async () => {
             try {
                 setLoading(true);
-                const response = await axiosPublic.get('/jobs-by-pagination', {
-                    params: {
-                        page: currentPage,
-                        limit: 10, // You can make this dynamic if needed
-                    },
-                });
-
-                if (response.data?.data) {
-                    setJobs(response.data.data);
-                }
-
-                if (response.data?.pagination?.totalPages) {
-                    setTotalPages(response.data.pagination.totalPages);
-                }
+                const response = await searchJobs({ page: currentPage, limit: 10 });
+                setJobs(response.data);
+                setTotalPages(response.pagination.totalPages);
             } catch (error) {
                 console.error(error.message);
             } finally {
@@ -39,7 +27,7 @@ const FindJobs = () => {
             }
         };
         fetchJobs();
-    }, [currentPage, axiosPublic]);
+    }, [currentPage]);
 
     const handlePageChange = (newPage) => {
         if (newPage >= 1 && newPage <= totalPages) {
@@ -63,8 +51,8 @@ const FindJobs = () => {
             <h1 className="text-2xl font-bold mb-6 text-gray-800">Browse Jobs</h1>
             <div className='grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-4 gap-6 mb-6'>
                 {
-                    jobs.map((job, idx) => (
-                        <Card key={idx} job={job} />
+                    jobs.map((job) => (
+                        <Card key={job._id} job={job} />
                     ))
                 }
             </div>

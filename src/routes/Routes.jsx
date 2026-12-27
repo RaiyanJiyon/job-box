@@ -1,46 +1,47 @@
 import { createBrowserRouter } from 'react-router-dom';
 import MainLayout from '../layout/MainLayout';
-// Public Pages
-import HomePage from '../pages/public/HomePage';
-import Contact from '../pages/public/Contact';
-import Pricing from '../pages/public/Pricing';
-import FindJobs from '../pages/public/FindJobs';
-import JobDetails from '../pages/public/JobDetails';
-// Not Found Pages
 import NotFound from '../pages/notFound/NotFound';
-// Auth Pages
-import Login from '../pages/auth/Login';
-import Register from '../pages/auth/Register';
-import PasswordRecovery from '../pages/auth/PasswordRecovery';
-// Dashboard Pages
-import Settings from '../pages/Dashboard/Settings';
-import Profile from '../pages/Dashboard/Profile';
-import ManageCandidates from '../pages/Dashboard/Recruiter/ManageCandidates';
-import PostJob from '../pages/Dashboard/Recruiter/PostJob';
-import AdminDashboard from '../pages/Dashboard/Admin/AdminDashboard';
-import ManageUsers from '../pages/Dashboard/Admin/ManageUsers';
-import ManageJobs from '../pages/Dashboard/Admin/ManageJobs';
-import Analytics from '../pages/Dashboard/Admin/Analytics';
-import JobSeekerDashboard from '../pages/Dashboard/JobSeekers/JobSeekerDashboard';
-import SaveJobs from '../pages/Dashboard/JobSeekers/SaveJobs';
-import AppliedJobs from '../pages/Dashboard/JobSeekers/AppliedJobs';
-import RecruiterDashboard from '../pages/Dashboard/Recruiter/RecruiterDashboard';
 import ProtectedRoute from './ProtectedRoute';
 import DashboardLayout from '../layout/DashboardLayout';
-import Recruiter from '../pages/public/Recruiter';
-import Candidate from '../pages/public/Candidate';
-import JobsFind from '../pages/Dashboard/JobSeekers/BrowseJobs';
-import ManagePostedJobs from '../pages/Dashboard/Recruiter/ManagePostedJobs';
 import AdminRoute from './AdminRoute';
-import JobSeekerRoute from './JobSeekerRoute'; // Import JobSeekerRoute
+import JobSeekerRoute from './JobSeekerRoute';
 import RecruiterRoute from './RecruiterRoute'
 import Unauthorized from '../pages/Unauthorized/Unauthorized';
-import ProfileUpdate from '../pages/auth/ProfileUpdate';
+import { getJobById } from '../services/mockData';
+import {
+    AdminAnalytics,
+    AdminDashboard,
+    AppliedJobs,
+    Candidate,
+    Contact,
+    FindJobs,
+    HomePage,
+    JobDetails,
+    JobSeekerDashboard,
+    JobsFind,
+    Login,
+    ManageCandidates,
+    ManageJobs,
+    ManagePostedJobs,
+    ManageUsers,
+    PasswordRecovery,
+    PostJob,
+    Pricing,
+    Profile,
+    ProfileUpdate,
+    Recruiter,
+    RecruiterAnalytics,
+    RecruiterDashboard,
+    Register,
+    SaveJobs,
+    Settings,
+} from './lazyPages';
 
 const router = createBrowserRouter([
     {
         path: '/',
         element: <MainLayout />,
+        errorElement: <NotFound />,
         children: [
             {
                 index: true,
@@ -69,7 +70,7 @@ const router = createBrowserRouter([
             {
                 path: '/job-details/:id',
                 element: <JobDetails />,
-                loader: ({ params }) => fetch(`https://job-portal-server-virid.vercel.app/jobs/${params.id}`)
+                loader: ({ params }) => getJobById(params.id)
             },
             // Auth Routes
             {
@@ -87,6 +88,10 @@ const router = createBrowserRouter([
             {
                 path: 'recover-password',
                 element: <PasswordRecovery />
+            },
+            {
+                path: '/unauthorized',
+                element: <Unauthorized />
             },
             // Not Found Route
             {
@@ -115,7 +120,7 @@ const router = createBrowserRouter([
             },
             {
                 path: 'admin/analytics',
-                element: <AdminRoute><Analytics /></AdminRoute>
+                element: <AdminRoute><AdminAnalytics /></AdminRoute>
             },
             // Job Seeker Routes
             {
@@ -153,7 +158,7 @@ const router = createBrowserRouter([
             },
             {
                 path: 'recruiter/analytics',
-                element: <RecruiterRoute><Analytics /></RecruiterRoute>
+                element: <RecruiterRoute><RecruiterAnalytics /></RecruiterRoute>
             },
             // Common Routes for All Roles
             {

@@ -22,10 +22,10 @@ const PasswordRecovery = () => {
         try {
             setLoading(true);
             await passwordResetEmail(data.email);
-            SuccessToaster('Password reset email sent! Please check your inbox.');
+            SuccessToaster('This local demo does not send email. Use a demo account or register a new one.');
             reset();  // Reset form after successful submission
         } catch (error) {
-            ErrorToaster('Failed to send password reset email. Please try again.');
+            ErrorToaster(error.message);
         } finally {
             setLoading(false);
         }
@@ -41,7 +41,7 @@ const PasswordRecovery = () => {
                 <div className='pb-4 mb-4 text-center'>
                     <h3 className='text-blue-500 font-medium text-sm mb-2'>Forgot Password</h3>
                     <h1 className='text-4xl font-bold mb-3'>Reset Your Password</h1>
-                    <p className='text-sm text-gray-500 font-medium'>Enter email address associated with your account and we'll send you a link to reset your password</p>
+                    <p className='text-sm text-gray-500 font-medium'>Password reset emails are unavailable in this local demo. Submit your email to check whether a demo account exists.</p>
                 </div>
 
                 <form onSubmit={handleSubmit(onSubmit)}>

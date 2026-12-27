@@ -1,14 +1,21 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import useAxiosSecure from '../../../hooks/useAxiosSecure';
 import useAuth from '../../../hooks/useAuth';
-import SectionTitle from '../../../components/common/SectionTitle';
 import Swal from 'sweetalert2';
 import Loader from '../../../components/common/Loader/Loader';
+import { deleteApplication, getApplicationsForRecruiter } from '../../../services/mockData';
+
+const getSafeResumeUrl = (value) => {
+    try {
+        const url = new URL(value);
+        return url.protocol === 'https:' ? url.href : null;
+    } catch {
+        return null;
+    }
+};
 
 const ManageCandidates = () => {
     const { user } = useAuth();
-    const axiosSecure = useAxiosSecure();
     const [candidates, setCandidates] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -20,9 +27,7 @@ const ManageCandidates = () => {
                 return;
             }
             try {
-                const response = await axiosSecure.get(`applied-jobs/by-company-email/${user?.email}`);
-                console.log('API Response:', response.data);
-                setCandidates(response.data);
+                setCandidates(await getApplicationsForRecruiter(user.email));
             } catch (error) {
                 console.error(error.message);
             } finally {
@@ -48,9 +53,9 @@ const ManageCandidates = () => {
         }).then(async (result) => {
             if (result.isConfirmed) {
                 try {
-                    const response = await axiosSecure.delete(`/applied-jobs/${id}`);
-                    if (response) {
-                        setCandidates(candidates.filter(candidate => candidate._id !== id));
+                    const deleted = await deleteApplication(id);
+                    if (deleted) {
+                        setCandidates(currentCandidates => currentCandidates.filter(candidate => candidate._id !== id));
                         Swal.fire({
                             title: "Canceled!",
                             text: "Candidate application has been canceled.",
@@ -60,7 +65,7 @@ const ManageCandidates = () => {
                 } catch (error) {
                     Swal.fire({
                         title: "Error!",
-                        text: "Failed to cancel candidate application.",
+                        text: error.message,
                         icon: "error"
                     });
                 }
@@ -90,7 +95,9 @@ const ManageCandidates = () => {
                     </thead>
                     <tbody>
                         {candidates.length > 0 ? (
-                            candidates.map((candidate) => (
+                            candidates.map((candidate) => {
+                                const resumeUrl = getSafeResumeUrl(candidate.resume);
+                                return (
                                 <tr key={candidate._id} className="bg-white border-b border-gray-200 hover:bg-gray-50">
                                     <td className="px-6 py-4 font-medium text-gray-900">{candidate.fullName}</td>
                                     <td className="px-6 py-4">{candidate.email}</td>
@@ -100,11 +107,18 @@ const ManageCandidates = () => {
                                     <td className="px-6 py-4">{new Date(candidate.appliedAt).toLocaleDateString()}</td>
                                     <td className="px-6 py-4 text-center">
                                         <div className="flex justify-center space-x-4">
-                                            <a href={`${candidate.resume}`} target='_blank'
-                                                className="text-blue-700 hover:text-white border border-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2"
-                                            >
-                                                Resume Link
-                                            </a>
+                                            {resumeUrl ? (
+                                                <a
+                                                    href={resumeUrl}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="text-blue-700 hover:text-white border border-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2"
+                                                >
+                                                    Resume Link
+                                                </a>
+                                            ) : (
+                                                <span className="text-gray-500">Unavailable</span>
+                                            )}
                                         </div>
                                     </td>
                                     <td className="px-6 py-4 text-center">
@@ -118,10 +132,11 @@ const ManageCandidates = () => {
                                         </div>
                                     </td>
                                 </tr>
-                            ))
+                                );
+                            })
                         ) : (
                             <tr>
-                                <td colSpan="7" className="px-6 py-4 text-center">
+                                <td colSpan="8" className="px-6 py-4 text-center">
                                     No candidates found.
                                 </td>
                             </tr>

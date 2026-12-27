@@ -1,14 +1,12 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import Swal from "sweetalert2";
-import useSavedJobs from "../../../hooks/useSavedJobs";
-import useAxiosSecure from "../../../hooks/useAxiosSecure";
 import useAppliedJobs from "../../../hooks/useAppliedJobs";
+import { deleteApplication } from "../../../services/mockData";
 
 const AppliedJobs = () => {
-    const appliedJobs = useAppliedJobs(); // Fetch saved jobs using the custom hook
+    const appliedJobs = useAppliedJobs();
     const [jobs, setJobs] = useState(appliedJobs); // Local state to manage jobs
-    const axiosSecure = useAxiosSecure();
 
     useEffect(() => {
         setJobs(appliedJobs); // Sync local state with fetched data
@@ -26,8 +24,8 @@ const AppliedJobs = () => {
         }).then(async (result) => {
             if (result.isConfirmed) {
                 try {
-                    const response = await axiosSecure.delete(`/applied-jobs/${id}`);
-                    if (response.status === 200) { // Check for HTTP 200 status
+                    const deleted = await deleteApplication(id);
+                    if (deleted) {
                         setJobs((prevJobs) => prevJobs.filter((job) => job._id !== id));
                         Swal.fire({
                             title: "Deleted!",
@@ -38,7 +36,7 @@ const AppliedJobs = () => {
                 } catch (error) {
                     Swal.fire({
                         title: "Error!",
-                        text: "Failed to delete saved job.",
+                        text: error.message,
                         icon: "error"
                     });
                 }

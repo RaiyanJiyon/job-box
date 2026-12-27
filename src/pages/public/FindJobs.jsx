@@ -1,37 +1,39 @@
-import React, { useEffect, useState } from 'react';
-import useAxiosPublic from '../../hooks/useAxiosPublic';
+import { useEffect, useState } from 'react';
+import { searchJobs } from '../../services/mockData';
 import Card from '../../components/findJob/Card/Card';
 import JobSearchSection from '../../components/findJob/JobSearchSection/JobSearchSection';
 import useScrollToTop from '../../hooks/useScrollToTop';
 import { Helmet } from 'react-helmet-async';
+import Loader from '../../components/common/Loader/Loader';
+import { useSearchParams } from 'react-router-dom';
 
 const FindJobs = () => {
     useScrollToTop();
     const [jobs, setJobs] = useState([]);
+    const [totalJobs, setTotalJobs] = useState(0);
     const [currentPage, setCurrentPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
     const [searchQuery, setSearchQuery] = useState(''); // State for the search query
-    const axiosPublic = useAxiosPublic();
+    const [loading, setLoading] = useState(true);
+    const [searchParams] = useSearchParams();
+    const category = searchParams.get('category') || '';
 
     useEffect(() => {
         const fetchJobs = async () => {
             try {
-                const response = await axiosPublic.get('/jobs-by-pagination', {
-                    params: {
-                        page: currentPage,
-                        limit: 10, // You can make this dynamic if needed
-                        search: searchQuery, // Pass the search query
-                    },
-                });
-
-                setJobs(response.data.data);
-                setTotalPages(response.data.pagination.totalPages);
+                setLoading(true);
+                const response = await searchJobs({ page: currentPage, limit: 10, search: searchQuery, category });
+                setJobs(response.data);
+                setTotalPages(response.pagination.totalPages);
+                setTotalJobs(response.pagination.totalItems);
             } catch (error) {
                 console.error(error.message);
+            } finally {
+                setLoading(false);
             }
         };
         fetchJobs();
-    }, [currentPage, searchQuery]); // Refetch when the page or search query changes
+    }, [category, currentPage, searchQuery]);
 
     const handlePageChange = (newPage) => {
         if (newPage >= 1 && newPage <= totalPages) {
@@ -51,13 +53,13 @@ const FindJobs = () => {
                 <title>Find Jobs | Job Box</title>
             </Helmet>
             <div className='mt-4'>
-                <JobSearchSection jobs={jobs} onSearch={handleSearch} />
+                <JobSearchSection totalJobs={totalJobs} onSearch={handleSearch} />
             </div>
-            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 my-16'>
-                {jobs.map((job, idx) => (
-                    <Card key={idx} job={job} />
+            {loading ? <Loader /> : <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 my-16'>
+                {jobs.map((job) => (
+                    <Card key={job._id} job={job} />
                 ))}
-            </div>
+            </div>}
             <nav className='flex justify-center mb-10' aria-label="Page navigation example">
                 <ul className="flex items-center -space-x-px h-10 text-base">
                     {/* Previous Button */}

@@ -1,18 +1,15 @@
-import React from 'react';
 import WelcomeAuth from '../../components/common/WelcomeAuth/WelcomeAuth';
 import useAuth from '../../hooks/useAuth';
 import { useForm } from "react-hook-form";
 import SuccessToaster from '../../components/common/Toaster/SuccessToaster';
 import ErrorToaster from '../../components/common/Toaster/ErrorToaster';
 import { useNavigate } from 'react-router-dom';
-import useAxiosPublic from '../../hooks/useAxiosPublic';
 import { Helmet } from 'react-helmet-async';
 import useScrollToTop from '../../hooks/useScrollToTop';
 
 const Register = () => {
     useScrollToTop();
     const { signUpUserWithEmail } = useAuth();
-    const axiosPublic = useAxiosPublic();
     const navigate = useNavigate();
 
     const {
@@ -28,16 +25,18 @@ const Register = () => {
     const onSubmit = async (data) => {
         const { fullName, email, username, password, role } = data;
         try {
-            const result = await signUpUserWithEmail(email, password);
+            await signUpUserWithEmail(email, password, {
+                name: fullName,
+                username,
+                photoURL: "https://i.ibb.co.com/fztydKNS/default-user.jpg",
+                role,
+            });
 
-            if (result?.user) {
-                await axiosPublic.post('/users', { name: fullName, email, username, photoURL: "https://i.ibb.co.com/fztydKNS/default-user.jpg", role });
-                SuccessToaster('Congratulations, your account has been successfully created.');
-                reset();
-                navigate('/');
-            }
+            SuccessToaster('Congratulations, your local demo account has been created.');
+            reset();
+            navigate('/');
         } catch (error) {
-            ErrorToaster('Email has already been taken.');
+            ErrorToaster(error.message);
         }
     };
 

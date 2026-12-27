@@ -1,16 +1,13 @@
-import React, { useEffect, useState } from 'react';
-import useAxiosPublic from '../../../hooks/useAxiosPublic';
+import { useEffect, useState } from 'react';
+import { getFeaturedJobs } from '../../../services/mockData';
 import Card from '../../findJob/Card/Card';
 
 const FeaturedJobs = () => {
     const [featuredJobs, setFeaturedJobs] = useState([]);
-    const axiosPublic = useAxiosPublic();
-
     useEffect(() => {
         const fetchFeaturedJobs = async () => {
             try {
-                const response = await axiosPublic.get('/featured-jobs');
-                setFeaturedJobs(response.data);
+                setFeaturedJobs(await getFeaturedJobs());
             } catch (error) {
                 console.error(error.message);
             }
@@ -27,8 +24,8 @@ const FeaturedJobs = () => {
         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mt-10'>
 
             {
-                featuredJobs.map((featuredJob, idx) => (
-                    <Card key={idx} job={featuredJob} />
+                featuredJobs.map((featuredJob) => (
+                    <Card key={featuredJob._id} job={featuredJob} />
                 ))
             }
         </div>

@@ -1,4 +1,3 @@
-import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Briefcase, Users, FileText } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer } from 'recharts';
@@ -8,11 +7,9 @@ import useReceivedApplications from '../../../hooks/useReceivedApplications';
 
 const RecruiterDashboard = () => {
     const {currentUser} = useCurrentUser();
-    const {manageJobs, loading} = usePostedJobs();
+    const {manageJobs} = usePostedJobs();
     const {candidates} = useReceivedApplications();
-    const [hiringStats, setHiringStats] = useState([]);
-
-    console.log(manageJobs)
+    const hiringStats = [];
 
     return (
         <div className="p-6">
@@ -55,7 +52,7 @@ const RecruiterDashboard = () => {
                 <ul className="space-y-2">
                     {manageJobs.length > 0 ? manageJobs.slice(0, 5).map((job) => (
                         <li key={job._id} className="border-b py-2 flex justify-between text-gray-700">
-                            <span>{job.title} at {job.company}</span>
+                            <span>{job.position} at {job.company}</span>
                             <span className="text-gray-500">{new Date(job.postedTime).toLocaleDateString()}</span>
                         </li>
                     )) : <p className="text-gray-500">No job posts yet.</p>}

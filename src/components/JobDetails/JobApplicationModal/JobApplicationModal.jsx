@@ -1,13 +1,11 @@
-import React from "react";
 import { useForm } from "react-hook-form";
 import useCurrentUser from "../../../hooks/useCurrentUser";
 import Loader from "../../common/Loader/Loader";
-import useAxiosPublic from "../../../hooks/useAxiosPublic";
 import Swal from "sweetalert2";
+import { createApplication } from "../../../services/mockData";
 
 const JobApplicationModal = ({ job, onClose }) => {
     const { register, handleSubmit, reset, formState: { errors } } = useForm();
-    const axiosPublic = useAxiosPublic();
     const {currentUser} = useCurrentUser();
 
     if (!currentUser) {
@@ -15,36 +13,23 @@ const JobApplicationModal = ({ job, onClose }) => {
     }
 
     const onSubmit = async (data) => {
-        console.log("Application submitted:", data);
-
         try {
-            const response = await axiosPublic.post('/applied-jobs', {
-                ...data,  // Form data
-                userId: currentUser._id,  // Include user ID in request
-                jobId: job._id,  // Include job ID in request,
-                postedPersonEmail: job.appliedPersonInformation[0].email,
-                jobCompany: job.company,
-                jobPosition: job.position
+            await createApplication(data, currentUser, job);
+            Swal.fire({
+                position: "top",
+                icon: "success",
+                title: "Application saved in this browser!",
+                showConfirmButton: false,
+                timer: 1500
             });
-
-            if (response.status === 200) {
-                Swal.fire({
-                    position: "top-center",
-                    icon: "success",
-                    title: "Application submitted successfully!",
-                    showConfirmButton: false,
-                    timer: 1500
-                });
-                reset(); // Resets the form
-                onClose(); 
-            }
+            reset();
+            onClose();
         } catch (error) {
-            console.error("Error submitting application:", error);
             Swal.fire({
                 position: "top-center",
                 icon: "error",
-                title: "Failed to submit application!",
-                text: error.response?.data?.message || "Something went wrong.",
+                title: "Unable to submit application",
+                text: error.message,
                 showConfirmButton: true,
             });
         }
@@ -52,16 +37,23 @@ const JobApplicationModal = ({ job, onClose }) => {
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-            <div className="relative w-full max-w-lg sm:max-w-md mx-4 sm:mx-auto bg-white rounded-lg shadow-lg p-6 sm:p-8 max-h-screen overflow-y-auto">
+            <div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="job-application-title"
+                className="relative w-full max-w-lg sm:max-w-md mx-4 sm:mx-auto bg-white rounded-lg shadow-lg p-6 sm:p-8 max-h-screen overflow-y-auto"
+            >
                 <button
+                    type="button"
                     onClick={onClose}
+                    aria-label="Close application form"
                     className="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-xl"
                 >
                     &times;
                 </button>
 
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-                    <h2 className="text-xl font-bold text-center mb-4">
+                    <h2 id="job-application-title" className="text-xl font-bold text-center mb-4">
                         Apply for {job.position} at {job.company}
                     </h2>
 
@@ -93,7 +85,8 @@ const JobApplicationModal = ({ job, onClose }) => {
                             })}
                             type="email"
                             id="email"
-                            value={currentUser?.email} // Changed from value to defaultValue
+                            defaultValue={currentUser?.email}
+                            readOnly
                             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                         />
                         {errors.email && <span className="text-red-500">{errors.email.message}</span>}

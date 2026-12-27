@@ -1,0 +1,28 @@
+import { lazy } from 'react';
+
+export const HomePage = lazy(() => import('../pages/public/HomePage'));
+export const Contact = lazy(() => import('../pages/public/Contact'));
+export const Pricing = lazy(() => import('../pages/public/Pricing'));
+export const FindJobs = lazy(() => import('../pages/public/FindJobs'));
+export const JobDetails = lazy(() => import('../pages/public/JobDetails'));
+export const Login = lazy(() => import('../pages/auth/Login'));
+export const Register = lazy(() => import('../pages/auth/Register'));
+export const PasswordRecovery = lazy(() => import('../pages/auth/PasswordRecovery'));
+export const ProfileUpdate = lazy(() => import('../pages/auth/ProfileUpdate'));
+export const Settings = lazy(() => import('../pages/Dashboard/Settings'));
+export const Profile = lazy(() => import('../pages/Dashboard/Profile'));
+export const ManageCandidates = lazy(() => import('../pages/Dashboard/Recruiter/ManageCandidates'));
+export const PostJob = lazy(() => import('../pages/Dashboard/Recruiter/PostJob'));
+export const AdminDashboard = lazy(() => import('../pages/Dashboard/Admin/AdminDashboard'));
+export const ManageUsers = lazy(() => import('../pages/Dashboard/Admin/ManageUsers'));
+export const ManageJobs = lazy(() => import('../pages/Dashboard/Admin/ManageJobs'));
+export const AdminAnalytics = lazy(() => import('../pages/Dashboard/Admin/Analytics'));
+export const JobSeekerDashboard = lazy(() => import('../pages/Dashboard/JobSeekers/JobSeekerDashboard'));
+export const SaveJobs = lazy(() => import('../pages/Dashboard/JobSeekers/SaveJobs'));
+export const AppliedJobs = lazy(() => import('../pages/Dashboard/JobSeekers/AppliedJobs'));
+export const RecruiterDashboard = lazy(() => import('../pages/Dashboard/Recruiter/RecruiterDashboard'));
+export const Recruiter = lazy(() => import('../pages/public/Recruiter'));
+export const Candidate = lazy(() => import('../pages/public/Candidate'));
+export const JobsFind = lazy(() => import('../pages/Dashboard/JobSeekers/BrowseJobs'));
+export const ManagePostedJobs = lazy(() => import('../pages/Dashboard/Recruiter/ManagePostedJobs'));
+export const RecruiterAnalytics = lazy(() => import('../pages/Dashboard/Recruiter/Analytics'));

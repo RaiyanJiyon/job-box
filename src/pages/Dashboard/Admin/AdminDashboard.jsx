@@ -3,7 +3,7 @@ import { LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContai
 import useFetchJobs from "../../../hooks/useFetchJobs";
 import useFetchUsers from "../../../hooks/useFetchUsers";
 import Loader from "../../../components/common/Loader/Loader";
-import useAxiosPublic from "../../../hooks/useAxiosPublic";
+import { getFeaturedJobs } from "../../../services/mockData";
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 
@@ -12,13 +12,10 @@ const Dashboard = () => {
     const { jobs = [], loading: jobsLoading } = useFetchJobs();
 
     const [featuredJobs, setFeaturedJobs] = useState([]);
-    const axiosPublic = useAxiosPublic();
-
     useEffect(() => {
         const fetchFeaturedJobs = async () => {
             try {
-                const response = await axiosPublic.get('/featured-jobs');
-                setFeaturedJobs(response.data);
+                setFeaturedJobs(await getFeaturedJobs());
             } catch (error) {
                 console.error(error.message);
             }

@@ -1,70 +1,98 @@
-import React, { createContext, useEffect, useState } from 'react';
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile, sendPasswordResetEmail, onAuthStateChanged, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
-import app from '../utils/firebaseConfig';
-import ErrorToaster from '../components/common/Toaster/ErrorToaster';
+import { createContext, useEffect, useState } from 'react';
+import { createUser, getUserByEmail, updateUser } from '../services/mockData';
 import SuccessToaster from '../components/common/Toaster/SuccessToaster';
 
-const auth = getAuth(app);
+const sessionKey = 'jobbox-demo-session';
 const AuthContext = createContext();
+
+const toAuthUser = (profile) => ({
+    uid: profile._id,
+    email: profile.email,
+    displayName: profile.name,
+    photoURL: profile.photoURL,
+});
 
 const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
-    const provider = new GoogleAuthProvider();
 
-    const signInUserWithGoogle = () => {
-        setLoading(true);
-        return signInWithPopup(auth, provider);
-    };
-
-    const signUpUserWithEmail = (email, password) => {
-        setLoading(true);
-        return createUserWithEmailAndPassword(auth, email, password);
-    };
-
-    const signInUserWithEmail = (email, password) => {
-        setLoading(true);
-        return signInWithEmailAndPassword(auth, email, password);
-    };
-
-    const signOutUser = () => {
-        setLoading(true);
-        return signOut(auth);
-    };
-
-    const updateUserProfile = async (profile) => {
-        setLoading(true);
+    useEffect(() => {
         try {
-            if (auth.currentUser) {
-                await updateProfile(auth.currentUser, profile);
-                SuccessToaster('Profile updated successfully!');
-            } else {
-                throw new Error('No current user found.');
+            const savedSession = localStorage.getItem(sessionKey);
+            if (savedSession) {
+                const sessionUser = JSON.parse(savedSession);
+                if (sessionUser?.email && sessionUser?.uid) {
+                    setUser(sessionUser);
+                } else {
+                    localStorage.removeItem(sessionKey);
+                }
             }
         } catch (error) {
-            ErrorToaster('Failed to update profile: ' + error.message);
+            console.error('Unable to restore the local demo session:', error);
+            localStorage.removeItem(sessionKey);
         } finally {
             setLoading(false);
         }
-    };
-
-    const passwordResetEmail = (email) => {
-        setLoading(true);
-        return sendPasswordResetEmail(auth, email);
-    };
-
-    useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-            setUser(currentUser);
-            setLoading(false);
-        });
-        return () => unsubscribe();
     }, []);
+
+    const startSession = (profile) => {
+        const authUser = toAuthUser(profile);
+        localStorage.setItem(sessionKey, JSON.stringify(authUser));
+        setUser(authUser);
+        return { user: authUser };
+    };
+
+    const signInUserWithEmail = async (email, password) => {
+        const profile = await getUserByEmail(email);
+        if (!profile || profile.demoPassword !== password) {
+            throw new Error('Email or password is incorrect.');
+        }
+        return startSession(profile);
+    };
+
+    const signUpUserWithEmail = async (email, password, profile) => {
+        const newUser = await createUser({
+            ...profile,
+            email,
+            demoPassword: password,
+        });
+        return startSession(newUser);
+    };
+
+    const signInDemoUser = async () => {
+        const profile = await getUserByEmail('alex@jobbox.demo');
+        if (!profile) {
+            throw new Error('The seeded demo account is unavailable. Reset the local demo data and try again.');
+        }
+        return startSession(profile);
+    };
+
+    const signOutUser = async () => {
+        localStorage.removeItem(sessionKey);
+        setUser(null);
+    };
+
+    const updateUserProfile = async ({ displayName, photoURL }) => {
+        if (!user?.email) {
+            throw new Error('Sign in before updating your profile.');
+        }
+        const profile = await updateUser(user.email, { name: displayName, photoURL });
+        startSession(profile);
+        SuccessToaster('Profile updated successfully!');
+    };
+
+    const passwordResetEmail = async (email) => {
+        const profile = await getUserByEmail(email);
+        if (!profile) {
+            throw new Error('No local demo account was found for this email.');
+        }
+        return { demoOnly: true };
+    };
 
     const authValue = {
         user,
         loading,
-        signInUserWithGoogle,
+        signInDemoUser,
         signUpUserWithEmail,
         signInUserWithEmail,
         signOutUser,

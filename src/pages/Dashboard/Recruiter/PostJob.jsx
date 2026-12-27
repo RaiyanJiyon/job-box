@@ -1,13 +1,12 @@
 import { useForm } from "react-hook-form";
-import useAxiosSecure from "../../../hooks/useAxiosSecure";
 import Swal from "sweetalert2";
 import useAuth from "../../../hooks/useAuth";
 import { Helmet } from "react-helmet-async";
-import SectionTitle from "../../../components/common/SectionTitle";
+import { createJob } from "../../../services/mockData";
+import { jobCategories } from "../../../data/jobCategories";
 
 const PostJob = () => {
     const { user } = useAuth();
-    const axiosSecure = useAxiosSecure();
 
     const {
         register,
@@ -18,30 +17,6 @@ const PostJob = () => {
 
     const onSubmit = async (data) => {
         try {
-            let logoUrl = null;
-
-            if (data.logo && data.logo[0]) {
-                const imgbbApiKey = "4f7db5cb8e27c23cd113273a96ce039c";
-                const formData = new FormData();
-                formData.append("image", data.logo[0]);
-
-                // Upload the image to ImgBB
-                const imgbbResponse = await fetch(
-                    `https://api.imgbb.com/1/upload?key=${imgbbApiKey}`,
-                    {
-                        method: "POST",
-                        body: formData,
-                    }
-                );
-
-                const imgbbData = await imgbbResponse.json();
-                if (imgbbData.success) {
-                    logoUrl = imgbbData.data.url;
-                } else {
-                    throw new Error("Failed to upload logo to ImgBB");
-                }
-            }
-
             // Validate and convert deadline to ISO string
             const deadlineDate = new Date(data.deadline);
             if (isNaN(deadlineDate.getTime())) {
@@ -59,7 +34,7 @@ const PostJob = () => {
             // Prepare the job data
             const jobData = {
                 ...data,
-                logo: logoUrl, // Store the ImgBB URL
+                logo: data.logo,
                 salary: Number(data.salary), // Convert salary to a number
                 skills: data.skills ? data.skills.split(",").map(skill => skill.trim()) : [], // Convert to an array
                 essentialKnowledgeSkillsExperience: data.essentialKnowledgeSkillsExperience
@@ -70,45 +45,22 @@ const PostJob = () => {
                     : [],
                 deadline: isoDeadline, // Use the validated ISO string
                 postedTime: isoPostedTime, // Use the validated ISO string
-                appliedPersonInformation: [
-                    {
-                        name: user?.displayName || "Anonymous",
-                        email: user?.email || "No Email Provided"
-                    }
-                ]
             };
 
-            // Log the job data for debugging
-            console.log("Job Data:", jobData);
-
-            // Send the job data to the server
-            const response = await axiosSecure.post("/jobs", jobData);
-
-            // Log the backend response for debugging
-            console.log("Backend Response:", response);
-
-            if (response.status === 201) {
-                Swal.fire({
-                    title: "Job Posted Successfully!",
-                    icon: "success",
-                    text: "The job has been successfully posted.",
-                    confirmButtonText: "OK",
-                });
-                reset();
-            } else {
-                Swal.fire({
-                    title: "Error!",
-                    icon: "error",
-                    text: "Failed to post the job. Please try again.",
-                    confirmButtonText: "OK",
-                });
-            }
+            await createJob(jobData, user.email);
+            Swal.fire({
+                title: "Job Posted Successfully!",
+                icon: "success",
+                text: "The job has been added to this browser's demo data.",
+                confirmButtonText: "OK",
+            });
+            reset();
         } catch (error) {
             console.error("Error posting job:", error);
             Swal.fire({
                 title: "Error!",
                 icon: "error",
-                text: error.response?.data?.message || error.message || "Failed to post the job. Please try again.",
+                text: error.message || "Failed to post the job. Please try again.",
                 confirmButtonText: "OK",
             });
         }
@@ -130,16 +82,9 @@ const PostJob = () => {
                                 className="p-2 border rounded w-full"
                             >
                                 <option value="">Select Category Type</option>
-                                <option value="Software">Software Development</option>
-                                <option value="Management">Management</option>
-                                <option value="Marketing & Sale">Marketing and Sale</option>
-                                <option value="Finance">Finance</option>
-                                <option value="Human Resource">Human Resource</option>
-                                <option value="Retail & Products">Retail & Products</option>
-                                <option value="Content Writer">Content Writer</option>
-                                <option value="Customer Help">Customer Help</option>
-                                <option value="Security Analyst">Security Analyst</option>
-                                <option value="Market Research">Market Research</option>
+                                {jobCategories.map(({ name }) => (
+                                    <option key={name} value={name}>{name}</option>
+                                ))}
                             </select>
                             {errors.category && <span className='text-red-500'>{errors.category.message}</span>}
                         </div>
@@ -228,12 +173,12 @@ const PostJob = () => {
                             {errors.experience && <span className='text-red-500'>{errors.experience.message}</span>}
                         </div>
 
-                        {/* Logo */}
+                        {/* Company logo URL */}
                         <div>
                             <input
                                 {...register("logo", { required: "Logo is required" })}
-                                type="file"
-                                accept="image/*"
+                                type="url"
+                                placeholder="https://example.com/company-logo.png"
                                 className="p-2 border rounded w-full"
                             />
                             {errors.logo && <span className='text-red-500'>{errors.logo.message}</span>}

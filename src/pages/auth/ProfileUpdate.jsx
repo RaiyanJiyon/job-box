@@ -23,7 +23,7 @@ const ProfileUpdate = () => {
             await updateUserProfile({ displayName: data.name, photoURL: data.photoUrl });
             reset();  // Reset form after successful submission
         } catch (error) {
-            ErrorToaster('Failed to update profile. Please try again.');
+            ErrorToaster(error.message);
         } finally {
             setLoading(false);
         }

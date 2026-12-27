@@ -1,13 +1,11 @@
-import useAxiosSecure from '../../../hooks/useAxiosSecure';
 import Swal from 'sweetalert2';
 import useFetchJobs from '../../../hooks/useFetchJobs';
 import Loader from '../../../components/common/Loader/Loader';
 import { Helmet } from 'react-helmet-async';
+import { deleteJob } from '../../../services/mockData';
 
 const ManageJobs = () => {
-    const axiosSecure = useAxiosSecure();
-
-    const { jobs, loading } = useFetchJobs();
+    const { jobs, setJobs, loading } = useFetchJobs();
 
     if (loading) {
         return <Loader />
@@ -25,9 +23,9 @@ const ManageJobs = () => {
         }).then(async (result) => {
             if (result.isConfirmed) {
                 try {
-                    const response = await axiosSecure.delete(`/jobs/${id}`);
-                    if (response) {
-                        setJobs(jobs.filter(job => job._id !== id));
+                    const deleted = await deleteJob(id);
+                    if (deleted) {
+                        setJobs((currentJobs) => currentJobs.filter((job) => job._id !== id));
                         Swal.fire({
                             title: "Deleted!",
                             text: "Job has been deleted.",
@@ -37,7 +35,7 @@ const ManageJobs = () => {
                 } catch (error) {
                     Swal.fire({
                         title: "Error!",
-                        text: "Failed to delete job.",
+                        text: error.message,
                         icon: "error"
                     });
                 }

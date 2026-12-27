@@ -1,0 +1,38 @@
+[
+  {
+    "_id": "user-admin",
+    "name": "Morgan Admin",
+    "email": "admin@jobbox.demo",
+    "username": "morgan-admin",
+    "photoURL": "https://i.pravatar.cc/160?img=12",
+    "role": "admin",
+    "demoPassword": "jobbox-demo"
+  },
+  {
+    "_id": "user-recruiter",
+    "name": "Riley Recruiter",
+    "email": "recruiter@jobbox.demo",
+    "username": "riley-recruiter",
+    "photoURL": "https://i.pravatar.cc/160?img=47",
+    "role": "recruiter",
+    "demoPassword": "jobbox-demo"
+  },
+  {
+    "_id": "user-seeker-1",
+    "name": "Alex Morgan",
+    "email": "alex@jobbox.demo",
+    "username": "alex-morgan",
+    "photoURL": "https://i.pravatar.cc/160?img=11",
+    "role": "job seeker",
+    "demoPassword": "jobbox-demo"
+  },
+  {
+    "_id": "user-seeker-2",
+    "name": "Jamie Chen",
+    "email": "jamie@jobbox.demo",
+    "username": "jamie-chen",
+    "photoURL": "https://i.pravatar.cc/160?img=32",
+    "role": "job seeker",
+    "demoPassword": "jobbox-demo"
+  }
+]

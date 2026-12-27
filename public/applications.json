@@ -1,0 +1,47 @@
+[
+  {
+    "_id": "application-001",
+    "userId": "user-seeker-1",
+    "jobId": "job-001",
+    "postedPersonEmail": "recruiter@jobbox.demo",
+    "fullName": "Alex Morgan",
+    "email": "alex@jobbox.demo",
+    "phone": "4155550120",
+    "resume": "https://example.com/alex-morgan-resume",
+    "coverLetter": "I enjoy building thoughtful, accessible interfaces and would love to contribute to your product team.",
+    "jobCompany": "Northstar Labs",
+    "jobPosition": "Frontend React Engineer",
+    "appliedAt": "2026-12-25T10:00:00.000Z",
+    "status": "Under review"
+  },
+  {
+    "_id": "application-002",
+    "userId": "user-seeker-2",
+    "jobId": "job-005",
+    "postedPersonEmail": "recruiter@jobbox.demo",
+    "fullName": "Jamie Chen",
+    "email": "jamie@jobbox.demo",
+    "phone": "2125550121",
+    "resume": "https://example.com/jamie-chen-resume",
+    "coverLetter": "My product experience combines customer research, clear roadmaps, and close engineering partnership.",
+    "jobCompany": "Fieldstone Partners",
+    "jobPosition": "Product Manager",
+    "appliedAt": "2026-12-24T14:30:00.000Z",
+    "status": "Received"
+  },
+  {
+    "_id": "application-003",
+    "userId": "user-seeker-1",
+    "jobId": "job-013",
+    "postedPersonEmail": "recruiter@jobbox.demo",
+    "fullName": "Alex Morgan",
+    "email": "alex@jobbox.demo",
+    "phone": "4155550120",
+    "resume": "https://example.com/alex-morgan-resume",
+    "coverLetter": "I bring careful analysis and clear communication to financial planning work.",
+    "jobCompany": "Evergreen Advisory",
+    "jobPosition": "Financial Analyst",
+    "appliedAt": "2026-12-23T09:15:00.000Z",
+    "status": "Received"
+  }
+]

@@ -1,17 +1,14 @@
 import { useState, useEffect } from 'react';
-import useAxiosSecure from './useAxiosSecure';
+import { getUsers } from '../services/mockData';
 
 const useFetchUsers = () => {
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    const axiosSecure = useAxiosSecure();
-
     useEffect(() => {
         const fetchUsers = async () => {
             try {
-                const response = await axiosSecure.get('/users');
-                setUsers(response.data);
+                setUsers(await getUsers());
             } catch (error) {
                 console.error('Error fetching users:', error);
                 setError(error);
@@ -20,7 +17,7 @@ const useFetchUsers = () => {
             }
         };
         fetchUsers();
-    }, [axiosSecure]);
+    }, []);
 
     return { users, loading, error };
 };

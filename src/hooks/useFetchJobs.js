@@ -1,18 +1,15 @@
 import { useState, useEffect } from 'react';
-import useAxiosPublic from './useAxiosPublic';
+import { getJobs } from '../services/mockData';
 
 
 const useFetchJobs = () => {
     const [jobs, setJobs] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    const axiosPublic = useAxiosPublic();
-
     useEffect(() => {
         const fetchJobs = async () => {
             try {
-                const response = await axiosPublic.get('/jobs'); // Fetch job data from API
-                setJobs(response.data);
+                setJobs(await getJobs());
             } catch (error) {
                 console.error('Error fetching jobs:', error);
                 setError(error);
@@ -21,9 +18,9 @@ const useFetchJobs = () => {
             }
         };
         fetchJobs();
-    }, [axiosPublic]);
+    }, []);
 
-    return { jobs, loading, error };
+    return { jobs, setJobs, loading, error };
 };
 
 export default useFetchJobs;

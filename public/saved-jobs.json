@@ -1,0 +1,24 @@
+[
+  {
+    "_id": "saved-job-001",
+    "userId": "user-seeker-1",
+    "jobId": "job-002",
+    "jobCategory": "Software",
+    "jobCompany": "Brightpath Digital",
+    "jobLogo": "https://cdn-icons-png.flaticon.com/512/3009/3009798.png",
+    "jobLocation": "Austin, TX",
+    "jobPosition": "Full Stack Developer",
+    "savedAt": "2026-12-24T12:00:00.000Z"
+  },
+  {
+    "_id": "saved-job-002",
+    "userId": "user-seeker-2",
+    "jobId": "job-009",
+    "jobCategory": "Marketing & Sale",
+    "jobCompany": "Juniper House",
+    "jobLogo": "https://cdn-icons-png.flaticon.com/512/3009/3009798.png",
+    "jobLocation": "Los Angeles, CA",
+    "jobPosition": "Digital Marketing Specialist",
+    "savedAt": "2026-12-22T13:00:00.000Z"
+  }
+]

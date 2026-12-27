@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
-import useAxiosSecure from "./useAxiosSecure";
 import useAuth from "./useAuth";
+import { getApplicationsForRecruiter } from "../services/mockData";
 
 const useReceivedApplications = () => {
     const { user } = useAuth();
-    const axiosSecure = useAxiosSecure();
     const [candidates, setCandidates] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -16,9 +15,7 @@ const useReceivedApplications = () => {
                 return;
             }
             try {
-                const response = await axiosSecure.get(`applied-jobs/by-company-email/${user?.email}`);
-                console.log('API Response:', response.data);
-                setCandidates(response.data);
+                setCandidates(await getApplicationsForRecruiter(user.email));
             } catch (error) {
                 console.error("Error fetching candidates:", error.message);
             } finally {
@@ -28,8 +25,11 @@ const useReceivedApplications = () => {
 
         if (user?.email) {
             fetchCandidates();
+        } else {
+            setCandidates([]);
+            setLoading(false);
         }
-    }, [user?.email, axiosSecure]);
+    }, [user?.email]);
 
     return { candidates, loading };
 };

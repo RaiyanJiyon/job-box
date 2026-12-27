@@ -1,26 +1,26 @@
 import { useEffect, useState } from "react";
-import useAxiosPublic from "../hooks/useAxiosPublic";
 import useCurrentUser from "../hooks/useCurrentUser";
+import { getSavedJobs } from "../services/mockData";
 
 const useSavedJobs = () => {
     const [savedJobs, setSavedJobs] = useState([]);
-    const axiosPublic = useAxiosPublic();
     const {currentUser} = useCurrentUser();
 
     useEffect(() => {
         const fetchSavedJobs = async () => {
             if (currentUser?._id) {
                 try {
-                    const response = await axiosPublic.get(`/saved-jobs/${currentUser._id}`);
-                    setSavedJobs(response.data);
+                    setSavedJobs(await getSavedJobs(currentUser._id));
                 } catch (error) {
                     console.error("Error fetching saved jobs:", error.message);
                 }
+            } else {
+                setSavedJobs([]);
             }
         };
 
         fetchSavedJobs();
-    }, [currentUser?._id, axiosPublic]);
+    }, [currentUser?._id]);
 
     return savedJobs;
 };

@@ -1,9 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import { LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer } from 'recharts';
 import { Helmet } from 'react-helmet-async';
 import { User, Briefcase, Bookmark } from "lucide-react";
-import { LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer } from 'recharts';
 import useCurrentUser from '../../../hooks/useCurrentUser';
-import useAxiosPublic from '../../../hooks/useAxiosPublic';
 import useAppliedJobs from '../../../hooks/useAppliedJobs';
 import useSavedJobs from '../../../hooks/useSavedJobs';
 
@@ -11,9 +9,7 @@ const JobSeekerDashboard = () => {
     const {currentUser} = useCurrentUser();
     const appliedJobs = useAppliedJobs();
     const savedJobs = useSavedJobs();
-    const axiosPublic = useAxiosPublic();
-
-    const [applicationStats, setApplicationStats] = useState([]);
+    const applicationStats = [];
 
     return (
         <div className="p-6">
