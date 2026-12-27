@@ -55,10 +55,10 @@ const CandidateCard = ({ candidate }) => {
                 ))}
             </div>
             {/* Divider */}
-            <div className='mt-auto mb-8 border border-b-blue-100'></div>
+            <div className='my-8 border border-b-blue-100'></div>
 
             {/* Footer */}
-            <div className="flex justify-between items-center mt-6 text-gray-500">
+            <div className="mt-auto flex justify-between items-center pt-6 text-gray-500">
                 <div className="flex items-center">
                     <MapPin size={16} className="mr-1" />
                     <span>{candidate.location}</span>
